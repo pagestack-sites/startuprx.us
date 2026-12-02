@@ -523,3 +523,5 @@ html[data-scrolled] body:has(.hero--video) .header .menu summary span { backgrou
 .features--cards .feature .rich li { padding-left: 1.05em; text-indent: -1.05em; margin-block: 0.3rem; }
 .features--cards .feature .rich li::before { content: ""; display: inline-block; width: 0.4em; height: 0.4em; border-radius: 50%; background: var(--color-accent); margin-right: 0.65em; vertical-align: 0.15em; }
 .features--cards .feature .rich > p:first-child { color: var(--color-ink); }
+/* Insights index: room between the lead article and the grid below it. */
+.articles__grid--after-lead { margin-top: clamp(1.5rem, 4vw, 3rem); }
