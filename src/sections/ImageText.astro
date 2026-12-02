@@ -8,9 +8,9 @@ const { node, edit } = Astro.props;
 const s = node.settings;
 const img = s.image ?? {};
 ---
-<Sec node={node} edit={edit} class:list={['image-text', s.side === 'right' && 'image-text--right', s.imageStyle === 'fade' && 'image-text--fade']}>
-  <figure class:list={['image-text__media', s.imageStyle !== 'fade' && 'frame', `ratio-${s.ratio || 'tall'}`]}>
-    {img.src ? <img src={img.src} alt={img.alt ?? ''} {...fieldAttrs(edit, 'image', 'image')} /> : edit && <div class="placeholder" {...fieldAttrs(edit, 'image', 'image')}>Choose an image</div>}
+<Sec node={node} edit={edit} class:list={['image-text', s.side === 'right' && 'image-text--right', ['fade', 'network'].includes(s.imageStyle) && 'image-text--fade']}>
+  <figure class:list={['image-text__media', !['fade', 'network'].includes(s.imageStyle) && 'frame', `ratio-${s.ratio || 'tall'}`]}>
+    {s.imageStyle === 'network' ? <canvas class="network" data-network aria-hidden="true"></canvas> : img.src ? <img src={img.src} alt={img.alt ?? ''} {...fieldAttrs(edit, 'image', 'image')} /> : edit && <div class="placeholder" {...fieldAttrs(edit, 'image', 'image')}>Choose an image</div>}
   </figure>
   <div class="image-text__body stack">
     {s.eyebrow && <p class="eyebrow" {...fieldAttrs(edit, 'eyebrow', 'text')} set:html={s.eyebrow} />}

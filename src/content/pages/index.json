@@ -266,7 +266,7 @@
         "title": "",
         "intro": "",
         "columns": "2",
-        "style": "diagonal",
+        "style": "cards",
         "anchor": "services",
         "background": "muted"
       },
@@ -279,39 +279,7 @@
             "href": "",
             "text": "<p>Technology solutions that balance innovation and business needs. Complex workflows that start with simple actions. We keep up with A.I. so you dont have to.</p><ul><li>Web inquiries directed properly and tracked in CRM</li><li>Sales processes interactions and reminders</li><li>Chat and call automation</li><li>Automated customer service</li><li>Generate leads for any target market</li><li>Blog posts and social media generation, approval, and posting</li><li>Draft website copy, newsletters</li><li>Generate unique images for your content</li></ul>",
             "linkLabel": ""
-          },
-          "blocks": [
-            {
-              "id": "tool-1",
-              "type": "button",
-              "settings": {
-                "label": "Startup Idea analysis and validation",
-                "href": "/startup-idea-analysis-and-validation/",
-                "style": "outline",
-                "caption": "Business validation"
-              }
-            },
-            {
-              "id": "tool-2",
-              "type": "button",
-              "settings": {
-                "label": "Medical Device Market Size Calculator",
-                "href": "/news/medical-device-market-size-tam-calculator/",
-                "style": "outline",
-                "caption": "Market Analysis w/ DRG Codes"
-              }
-            },
-            {
-              "id": "tool-3",
-              "type": "button",
-              "settings": {
-                "label": "Codes, Hospitals, Physicians, Clinical Trials",
-                "href": "/dataexplorer/cms-explorer.html",
-                "style": "outline",
-                "caption": "Data for your CRM"
-              }
-            }
-          ]
+          }
         },
         {
           "id": "svc-31",
@@ -353,14 +321,14 @@
         "title": "Know the market before you build for it.",
         "text": "<p>Purpose-built tools for medical device founders, from the first idea to a CRM full of the right hospitals and physicians.</p><ul><li><a href=\"/startup-idea-analysis-and-validation/\"><strong>Business validation:</strong> startup idea analysis and validation</a></li><li><a href=\"/news/medical-device-market-size-tam-calculator/\"><strong>Market analysis with DRG codes:</strong> medical device market size (TAM) calculator</a></li><li><a href=\"/dataexplorer/cms-explorer.html\"><strong>Data for your CRM:</strong> codes, hospitals, physicians, clinical trials</a></li></ul>",
         "image": {
-          "src": "/images/site/pattern-medtech.svg",
+          "src": "",
           "alt": ""
         },
         "side": "left",
         "ratio": "square",
         "background": "default",
         "anchor": "medtech",
-        "imageStyle": "fade"
+        "imageStyle": "network"
       },
       "blocks": [
         {
@@ -453,7 +421,7 @@
           "settings": {
             "label": "More Testimonials",
             "href": "https://www.linkedin.com/in/andresschulz/details/recommendations/",
-            "style": "outline"
+            "style": "solid"
           }
         }
       ]

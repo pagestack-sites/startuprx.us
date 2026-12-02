@@ -1,31 +1,34 @@
 ---
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
-import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
+import { child, withDefaults } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
 import SecHead from './SecHead.astro';
+import TestimonialCard from './TestimonialCard.astro';
 import { components } from './components';
 import { schemas } from './schema';
-import { withDefaults } from '@pirateandfox/pagestack/runtime';
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
 const s = node.settings;
 const single = s.layout === 'single';
+// Mosaic: the last quote and the buttons share the right-hand column, the buttons at its foot.
+const mosaic = s.layout === 'mosaic';
 const all = (node.blocks ?? []).map((b, i) => ({ b, i }));
 const quotes = all.filter(({ b }) => b.type === 'testimonial');
 const buttons = all.filter(({ b }) => b.type !== 'testimonial');
+const last = mosaic ? quotes.at(-1) : undefined;
+const lead = last ? quotes.slice(0, -1) : quotes;
+const Btn = components.button;
 ---
 <Sec node={node} edit={edit} class:list={['testimonials', `testimonials--${s.layout || 'grid'}`]} width={single ? 'narrow' : 'normal'}>
   <SecHead s={s} edit={edit} center={single} />
   <div class="testimonials__grid">
-    {quotes.map(({ b: it, i }) => { const ie = child(edit, i); const t = it.settings; const img = t.image ?? {}; return (
-      <figure class="testimonial" {...nodeAttrs(ie, it)}>
-        <blockquote class="testimonial__quote rich" {...fieldAttrs(ie, 'quote', 'richtext')} set:html={t.quote ?? ''} />
-        <figcaption class="testimonial__who">
-          {img.src && <img src={img.src} alt="" width="48" height="48" {...fieldAttrs(ie, 'image', 'image')} />}
-          <span><strong {...fieldAttrs(ie, 'name', 'text')} set:html={t.name ?? ''} />{t.role && <span class="muted" {...fieldAttrs(ie, 'role', 'text')} set:html={t.role} />}</span>
-        </figcaption>
-      </figure>
-    ); })}
+    {lead.map(({ b, i }) => <TestimonialCard node={b} edit={child(edit, i)} />)}
+    {last && (
+      <div class="testimonials__last">
+        <TestimonialCard node={last.b} edit={child(edit, last.i)} />
+        {buttons.length ? <div class="actions testimonials__actions">{buttons.map(({ b, i }) => <Btn node={withDefaults(b, schemas[b.type])} edit={child(edit, i)} />)}</div> : null}
+      </div>
+    )}
   </div>
-  {buttons.length ? <div class="actions testimonials__actions">{buttons.map(({ b, i }) => { const Cmp = components[b.type]; return Cmp && <Cmp node={withDefaults(b, schemas[b.type])} edit={child(edit, i)} />; })}</div> : null}
+  {!last && buttons.length ? <div class="actions testimonials__actions">{buttons.map(({ b, i }) => <Btn node={withDefaults(b, schemas[b.type])} edit={child(edit, i)} />)}</div> : null}
 </Sec>

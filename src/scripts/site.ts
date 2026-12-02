@@ -181,3 +181,68 @@ document.addEventListener('submit', async (e) => {
 const markScrolled = () => document.documentElement.toggleAttribute('data-scrolled', window.scrollY > 40);
 window.addEventListener('scroll', markScrolled, { passive: true });
 markScrolled();
+
+/* ---------- Network: dots drifting slowly, joined by faint lines when close (canvas[data-network]) ---------- */
+function network(canvas: HTMLCanvasElement) {
+  if (canvas.dataset.ready) return;
+  canvas.dataset.ready = '1';
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const css = getComputedStyle(canvas);
+  const grey = css.getPropertyValue('--color-muted').trim() || '#6b7280';
+  const accent = css.getPropertyValue('--color-accent').trim() || '#2453ff';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, raf = 0, visible = true;
+  let dots: { x: number; y: number; vx: number; vy: number; r: number; hot: boolean }[] = [];
+  const reach = 120;
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const box = canvas.getBoundingClientRect();
+    w = box.width; h = box.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(90, Math.max(24, (w * h) / 6500)));
+    dots = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      r: 1.6 + Math.random() * 1.8, hot: i % 9 === 0,
+    }));
+  }
+  function frame() {
+    ctx!.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > w) d.vx *= -1;
+      if (d.y < 0 || d.y > h) d.vy *= -1;
+    }
+    ctx!.lineWidth = 1;
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const a = dots[i], b = dots[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist > reach) continue;
+        ctx!.globalAlpha = (1 - dist / reach) * 0.45;
+        ctx!.strokeStyle = a.hot && b.hot ? accent : grey;
+        ctx!.beginPath(); ctx!.moveTo(a.x, a.y); ctx!.lineTo(b.x, b.y); ctx!.stroke();
+      }
+    }
+    for (const d of dots) {
+      ctx!.globalAlpha = d.hot ? 0.9 : 0.6;
+      ctx!.fillStyle = d.hot ? accent : grey;
+      ctx!.beginPath(); ctx!.arc(d.x, d.y, d.hot ? d.r + 1 : d.r, 0, Math.PI * 2); ctx!.fill();
+    }
+    ctx!.globalAlpha = 1;
+    if (!still && visible) raf = requestAnimationFrame(frame);
+  }
+  size(); frame();
+  new ResizeObserver(() => { cancelAnimationFrame(raf); size(); frame(); }).observe(canvas);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    cancelAnimationFrame(raf);
+    if (visible && !still) raf = requestAnimationFrame(frame);
+  }).observe(canvas);
+}
+const startNetworks = () => document.querySelectorAll<HTMLCanvasElement>('canvas[data-network]').forEach(network);
+startNetworks();
+// The editor re-renders the page in place; pick up any new canvas.
+new MutationObserver(startNetworks).observe(document.body, { childList: true, subtree: true });
