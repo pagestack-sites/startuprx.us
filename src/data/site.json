@@ -1,0 +1,44 @@
+{
+  "name": "StartupRx",
+  "tagline": "Automation, information systems and design for startups. One contact since 2009.",
+  "announcement": "",
+  "nav": [
+    {
+      "label": "Services",
+      "href": "/#services"
+    },
+    {
+      "label": "MedTech",
+      "href": "/#medtech"
+    },
+    {
+      "label": "Clients",
+      "href": "/#clients"
+    },
+    {
+      "label": "Insights",
+      "href": "/news/"
+    }
+  ],
+  "ctaLabel": "Let’s talk",
+  "ctaHref": "/#contact",
+  "address": "",
+  "phone": "",
+  "email": "",
+  "timeZone": "America/Chicago",
+  "footerLinks": [
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/startuprx/"
+    },
+    {
+      "label": "Privacy policy",
+      "href": "/privacy-policy/"
+    }
+  ],
+  "journalTitle": "Insights",
+  "journalIntro": "Guides, tools and notes on A.I. automation, CRM and taking a medical device to market.",
+  "eventsTitle": "Events",
+  "eventsIntro": "",
+  "turnstileSiteKey": ""
+}

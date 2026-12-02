@@ -1,0 +1,24 @@
+{
+  "name": "startuprx.us",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The StartupRx website: Astro + PageStack.",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:editor": "EDITOR=dev astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:contrast": "node scripts/check-contrast.ts",
+    "start-fresh": "node scripts/start-fresh.ts",
+    "test": "node --no-warnings --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@pirateandfox/pagestack": "0.1.0-beta.23",
+    "astro": "^7.4.7"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

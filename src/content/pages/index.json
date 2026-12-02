@@ -1,0 +1,512 @@
+{
+  "title": "Home",
+  "description": "StartupRx offers you one contact for branding, online marketing, information systems, CRM, data analysis, and getting it all automated.",
+  "sections": [
+    {
+      "id": "hero-8",
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Technology consulting for startups",
+        "title": "Build the company. We’ll run the systems.",
+        "text": "<p>One contact for your online presence, information systems, CRM, data analysis and A.I. automation. Trusted by medical device founders since 2009.</p>",
+        "image": {
+          "src": "/images/tall-1.svg",
+          "alt": "A founder and team working at a whiteboard"
+        },
+        "layout": "split"
+      },
+      "blocks": [
+        {
+          "id": "btn-6",
+          "type": "button",
+          "settings": {
+            "label": "Book a consultation",
+            "href": "/#contact",
+            "style": "solid"
+          }
+        },
+        {
+          "id": "btn-7",
+          "type": "button",
+          "settings": {
+            "label": "Explore services",
+            "href": "/#services",
+            "style": "outline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clients-29",
+      "type": "logos",
+      "settings": {
+        "title": "Trusted by leadership at",
+        "anchor": "clients"
+      },
+      "blocks": [
+        {
+          "id": "logo-9",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/visualase.jpg",
+              "alt": "Visualase"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-10",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/inari.jpg",
+              "alt": "Inari Medical"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-11",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/okami.jpg",
+              "alt": "Okami Medical"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-12",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/biotex.jpg",
+              "alt": "Biotex"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-13",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/Medtronic.jpg",
+              "alt": "Medtronic"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-14",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/synaptive.jpg",
+              "alt": "Synaptive Medical"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-15",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/cernostics.jpg",
+              "alt": "Cernostics"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-16",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/inceptus.jpg",
+              "alt": "Inceptus"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-17",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/BMMG.jpg",
+              "alt": "BMMG"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-18",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/BritishVolt.jpg",
+              "alt": "Britishvolt"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-19",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/Eleqtrion.jpg",
+              "alt": "Eleqtrion"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-20",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/Spark.jpg",
+              "alt": "Spark"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-21",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/tunetrax.jpg",
+              "alt": "TuneTrax"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-22",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/Grantham-u.jpg",
+              "alt": "Grantham University"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-23",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/iuc-Vietnam.jpg",
+              "alt": "IUC Vietnam"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-24",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/theoceancleanup.jpg",
+              "alt": "The Ocean Cleanup"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-25",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/unicef.jpg",
+              "alt": "UNICEF"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-26",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/unitedway.jpg",
+              "alt": "United Way"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-27",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/makeawish.jpg",
+              "alt": "Make-A-Wish"
+            },
+            "href": ""
+          }
+        },
+        {
+          "id": "logo-28",
+          "type": "logo",
+          "settings": {
+            "image": {
+              "src": "/images/clients/US.embassy.malawi.jpg",
+              "alt": "U.S. Embassy Malawi"
+            },
+            "href": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "services-34",
+      "type": "features",
+      "settings": {
+        "eyebrow": "Services",
+        "title": "Four practices. One point of contact.",
+        "intro": "<p>Technology solutions that balance innovation and business needs. Complex workflows that start with simple actions. We keep up with A.I. so you don’t have to.</p>",
+        "columns": "2",
+        "style": "cards",
+        "anchor": "services"
+      },
+      "blocks": [
+        {
+          "id": "svc-30",
+          "type": "feature",
+          "settings": {
+            "title": "Systems automation and A.I.",
+            "href": "",
+            "text": "<p>Workflows that run on their own, from the first web inquiry to the follow-up.</p><ul><li>Web inquiries directed properly and tracked in CRM</li><li>Sales process interactions and reminders</li><li>Chat and call automation</li><li>Automated customer service</li><li>Generate leads for any target market</li><li>Blog posts and social media generation, approval and posting</li><li>Draft website copy and newsletters</li><li>Generate unique images for your content</li></ul>"
+          }
+        },
+        {
+          "id": "svc-31",
+          "type": "feature",
+          "settings": {
+            "title": "Information systems",
+            "href": "",
+            "text": "<p>We have focused on cloud-based systems since 2009. Get your remote team set up in days, not months: systems design, implementation, integration and training.</p><ul><li>Microsoft / Office 365</li><li>Google Workspace</li><li>CRM: Attio, Salesforce, HubSpot</li><li>Websites</li><li>Online marketing</li><li>Systems integration</li><li>Automation</li><li>Remote office and user setup</li><li>Remote collaboration</li><li>Security</li></ul>"
+          }
+        },
+        {
+          "id": "svc-32",
+          "type": "feature",
+          "settings": {
+            "title": "CRM",
+            "href": "",
+            "text": "<p>Today’s companies rely on cloud computing for the speed and flexibility it provides. We work with every major CRM, including Salesforce, HubSpot and Attio, and add automation and artificial intelligence.</p><ul><li>Account and contact management</li><li>Leads and opportunities</li><li>Sales methodologies</li><li>Sales and forecasting reports</li><li>Clinical case tracker</li><li>Customer support</li><li>Knowledge base</li><li>Complaint handling</li></ul>"
+          }
+        },
+        {
+          "id": "svc-33",
+          "type": "feature",
+          "settings": {
+            "title": "Online marketing",
+            "href": "",
+            "text": "<p>Marketing budgets are shifting to responsive websites. Mobile is now more common than desktop, and future customers engage through social media, video and interactive experiences.</p><ul><li>Web design</li><li>Social media</li><li>SEO, GEO and A.I. answers</li><li>E-commerce</li><li>Newsletters</li><li>Landing pages</li><li>Advertising</li><li>Marketing automation</li></ul>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "medtech-37",
+      "type": "image-text",
+      "settings": {
+        "eyebrow": "Business validation for MedTech",
+        "title": "Know the market before you build for it.",
+        "text": "<p>Purpose-built tools for medical device founders, from the first idea to a CRM full of the right hospitals and physicians.</p><ul><li><a href=\"/startup-idea-analysis-and-validation/\"><strong>Business validation:</strong> startup idea analysis and validation</a></li><li><a href=\"/news/medical-device-market-size-tam-calculator/\"><strong>Market analysis with DRG codes:</strong> medical device market size (TAM) calculator</a></li><li><a href=\"/dataexplorer/cms-explorer.html\"><strong>Data for your CRM:</strong> codes, hospitals, physicians, clinical trials</a></li></ul>",
+        "image": {
+          "src": "/images/project-3.svg",
+          "alt": "A medical device in a clinical setting, close up"
+        },
+        "side": "left",
+        "ratio": "square",
+        "background": "muted",
+        "anchor": "medtech"
+      },
+      "blocks": [
+        {
+          "id": "btn-35",
+          "type": "button",
+          "settings": {
+            "label": "Validate your idea",
+            "href": "/startup-idea-analysis-and-validation/",
+            "style": "solid"
+          }
+        },
+        {
+          "id": "btn-36",
+          "type": "button",
+          "settings": {
+            "label": "Open the TAM explorer",
+            "href": "/dataexplorer/medical-tam-explorer.html",
+            "style": "outline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quote-39",
+      "type": "testimonials",
+      "settings": {
+        "layout": "single"
+      },
+      "blocks": [
+        {
+          "id": "tm-38",
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Very impressed with Andres’ capability to learn our neurosurgery system so quickly! Not only did he set up our website, marketing material, and business presentations, but he worked with neurosurgeons in support of clinical case studies and clinical data as well. He continues to support us on our third medical startup since 2009.</p>",
+            "name": "Bill Hoffman",
+            "role": "CEO, Visualase and Inari Medical · Chairman of the Board, Okami Medical",
+            "image": {
+              "src": "/images/people/bill-hoffman.jpg",
+              "alt": "Bill Hoffman"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reviews-43",
+      "type": "testimonials",
+      "settings": {
+        "title": "What clients say",
+        "intro": "<p><a href=\"https://www.linkedin.com/in/andresschulz/details/recommendations/\">More recommendations on LinkedIn</a></p>",
+        "layout": "grid",
+        "padding": "compact"
+      },
+      "blocks": [
+        {
+          "id": "tm-40",
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>We asked Andres to develop a website, which was great. Additionally he took on IT roles, upgrading web and email servers, purchasing and supporting all software and hardware for local and remote sales and clinical staff, including mobile devices. And he also supported marketing by not only creating this material but also having it accessible in all of these systems.</p>",
+            "name": "Ashok Gowda",
+            "role": "CEO, Biotex",
+            "image": {
+              "src": "/images/people/ashok-gowda.jpg",
+              "alt": "Ashok Gowda"
+            }
+          }
+        },
+        {
+          "id": "tm-41",
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Startup Rx has worked with Echobio for many years in various roles, from design and marketing to IT – networks, servers, systems integration, advanced medical imaging processes and many other projects. The latest is Echobio’s new website, stunning!</p>",
+            "name": "Dr. Perry",
+            "role": "President, Echobio",
+            "image": {
+              "src": "/images/people/ken-perry.jpg",
+              "alt": "Dr. Perry"
+            }
+          }
+        },
+        {
+          "id": "tm-42",
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>I am the CEO and one of the owners of The Los Angeles Film School. I had the opportunity to work with Andres. He was a webmaster who was many times challenged to come up to speed on network, server and overall IT issues, and he did so very well. He was asked to learn about specific filmmaking software and hardware, which he did. He essentially graduated into an overall IT manager, but continues to do webmaster activities as well. When put to a computer task, Andres will be relentless in trying to come up with a solution if in fact it is not readily apparent. On the personal side, Andres is very pleasant to work with. He has a friendly demeanor, which I cannot stress enough how important this is in the IT world.</p>",
+            "name": "Diana Derycz-Kessler",
+            "role": "CEO, The Los Angeles Film School",
+            "image": {
+              "src": "/images/people/diana-derycz-kessler.jpg",
+              "alt": "Diana Derycz-Kessler"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "insights-44",
+      "type": "articles",
+      "settings": {
+        "title": "Insights",
+        "count": "3",
+        "layout": "grid",
+        "more": "All insights",
+        "anchor": "insights"
+      }
+    },
+    {
+      "id": "contact-5",
+      "type": "form",
+      "settings": {
+        "title": "Let’s talk about what’s next.",
+        "eyebrow": "Contact",
+        "intro": "<p>Tell us where the business is stuck. We’ll reply with next steps and a time to talk.</p>",
+        "formName": "Contact form",
+        "button": "Send message",
+        "success": "<p>Thank you. We’ll be in touch shortly with next steps.</p>",
+        "notice": "<p>We only use your details to reply to you. See our <a href=\"/privacy-policy/\">privacy policy</a>.</p>",
+        "next": "/thanks/",
+        "layout": "side",
+        "background": "accent",
+        "anchor": "contact"
+      },
+      "blocks": [
+        {
+          "id": "fld-1",
+          "type": "form-field",
+          "settings": {
+            "label": "First name",
+            "kind": "text",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "half"
+          }
+        },
+        {
+          "id": "fld-2",
+          "type": "form-field",
+          "settings": {
+            "label": "Last name",
+            "kind": "text",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "half"
+          }
+        },
+        {
+          "id": "fld-3",
+          "type": "form-field",
+          "settings": {
+            "label": "Email",
+            "kind": "email",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "full"
+          }
+        },
+        {
+          "id": "fld-4",
+          "type": "form-field",
+          "settings": {
+            "label": "How can we help?",
+            "kind": "textarea",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "full"
+          }
+        }
+      ]
+    }
+  ]
+}

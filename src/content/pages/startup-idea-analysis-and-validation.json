@@ -1,0 +1,96 @@
+{
+  "title": "Startup idea analysis and validation",
+  "description": "Research the market size and potential annual recurring revenue (ARR) of your startup idea, with an A.I.-generated response sent to your email.",
+  "sections": [
+    {
+      "id": "idea-head-45",
+      "type": "page-header",
+      "settings": {
+        "eyebrow": "Status: live",
+        "title": "Startup idea analysis and validation",
+        "intro": "<p>Welcome to the Idea part of the first of many modules to help startup companies. Use the form below to research market size and calculate potential annual recurring revenue (ARR). With a paid plan you can keep working with the Idea module to refine your results. <a href=\"/#contact\">Contact us</a> to get started.</p>"
+      }
+    },
+    {
+      "id": "idea-form-51",
+      "type": "form",
+      "settings": {
+        "title": "Research market size and potential annual recurring revenue (ARR)",
+        "intro": "<p><strong>Note</strong></p><ul><li>Responses take a couple of minutes to reach your email.</li><li>Do not enter personally identifiable information. A general location (target market) is recommended for better results.</li><li>We track data only to analyze performance and effectiveness. Your idea will never be used for any purpose other than providing you with an A.I.-generated response.</li></ul>",
+        "formName": "Idea validation",
+        "button": "Analyze my idea",
+        "success": "<p>Thanks. Your analysis is on its way and should reach your inbox in a couple of minutes.</p>",
+        "notice": "<p>See our <a href=\"/privacy-policy/\">privacy policy</a>.</p>",
+        "next": "/thanks/",
+        "layout": "side"
+      },
+      "blocks": [
+        {
+          "id": "fld-46",
+          "type": "form-field",
+          "settings": {
+            "label": "What is your idea?",
+            "kind": "textarea",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "Use as much detail as you like, up to 500 characters. Helpful: location (region, country, global?), bootstrapped or looking for funding, solo or with co-founders and their roles.",
+            "width": "full"
+          }
+        },
+        {
+          "id": "fld-47",
+          "type": "form-field",
+          "settings": {
+            "label": "Name",
+            "kind": "text",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "half"
+          }
+        },
+        {
+          "id": "fld-48",
+          "type": "form-field",
+          "settings": {
+            "label": "Email",
+            "kind": "email",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "Your idea response will be sent to this email.",
+            "width": "half"
+          }
+        },
+        {
+          "id": "fld-49",
+          "type": "form-field",
+          "settings": {
+            "label": "Sign me up for progress reports and first use of upcoming modules",
+            "kind": "checkbox",
+            "required": false,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "full"
+          }
+        },
+        {
+          "id": "fld-50",
+          "type": "form-field",
+          "settings": {
+            "label": "Suggestions",
+            "kind": "textarea",
+            "required": false,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "full"
+          }
+        }
+      ]
+    }
+  ]
+}

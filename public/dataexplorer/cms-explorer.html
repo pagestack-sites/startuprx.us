@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<!-- ── testing  
+<meta name="robots" content="noindex">
+── -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Data Explorer</title>
+   <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6V8X0QWNJW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6V8X0QWNJW');
+</script>
+   <!-- Style  -->
+  <link
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface2: #f8fafc;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent2: #0369a1;
+      --green: #16a34a;
+      --yellow: #d97706;
+      --red: #dc2626;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-dim: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      background: rgba(255, 255, 255, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(to bottom, #ffffff, #c5e8fb);
+      border-radius: 8px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      color: #000;
+      flex-shrink: 0;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-link {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .brand-link:hover {
+      color: var(--accent);
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 163, 74, 0.1);
+      border: 1px solid rgba(22, 163, 74, 0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--green);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: calc(100vh - 77px);
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--border);
+      padding: 24px;
+      background: rgba(248, 250, 252, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+      max-height: calc(100vh - 77px);
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .query-area textarea {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      padding: 12px;
+      resize: vertical;
+      min-height: 90px;
+      outline: none;
+      transition: border-color 0.2s;
+      line-height: 1.5;
+    }
+
+    .query-area textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .query-area textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .dataset-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dataset-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+    }
+
+    .dataset-btn:hover {
+      border-color: var(--accent);
+      background: rgba(2, 132, 199, 0.05);
+    }
+
+    .dataset-btn.active {
+      border-color: var(--accent);
+      background: rgba(2, 132, 199, 0.1);
+      color: var(--accent);
+    }
+
+    .dataset-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .dataset-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .dataset-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .run-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 8px;
+      color: #ffffff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .run-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .run-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-group label {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .filter-group input,
+    .filter-group select {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .filter-group input:focus,
+    .filter-group select:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-group select option {
+      background: var(--surface);
+    }
+
+    .example-queries {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .example-q {
+      padding: 8px 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent2);
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .example-q:hover {
+      background: rgba(2, 132, 199, 0.15);
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+
+    .content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .ai-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: none;
+    }
+
+    .ai-summary.visible {
+      display: block;
+    }
+
+    .ai-summary-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .ai-summary-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-dim);
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .results-count {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .results-count span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .export-btn {
+      padding: 6px 14px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-dim);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .export-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(226, 232, 240, 1);
+      color: var(--text-dim);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(2, 132, 199, 0.03);
+    }
+
+    td.number {
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    td.hospital {
+      color: var(--text);
+      font-weight: 600;
+    }
+    a.provider-link {
+      color: var(--text);
+      text-decoration: none;
+    }
+    a.provider-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-blue {
+      background: rgba(2, 132, 199, 0.1);
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.3);
+    }
+    .badge-green {
+      background: rgba(22, 163, 74, 0.12);
+      color: #16a34a;
+      border: 1px solid rgba(22, 163, 74, 0.3);
+    }
+    .badge-yellow {
+      background: rgba(217, 119, 6, 0.12);
+      color: #d97706;
+      border: 1px solid rgba(217, 119, 6, 0.3);
+    }
+    .badge-red {
+      background: rgba(220, 38, 38, 0.12);
+      color: #dc2626;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+
+    .loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      gap: 16px;
+    }
+
+    .loading.visible {
+      display: flex;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .loading-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 40px;
+      text-align: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 40px;
+      opacity: 0.3;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .empty-sub {
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 420px;
+    }
+
+    .error-box {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #b91c1c;
+      display: none;
+      font-family: 'IBM Plex Mono', monospace;
+      line-height: 1.6;
+    }
+
+    .error-box.visible {
+      display: block;
+    }
+
+    .stats-row {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stats-row.visible {
+      display: grid;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .stat-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .note-box {
+      background: rgba(217, 119, 6, 0.07);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #b45309;
+      font-family: 'IBM Plex Mono', monospace;
+      line-height: 1.6;
+    }
+
+    .api-debug {
+      background: rgba(2, 132, 199, 0.04);
+      border: 1px solid rgba(2, 132, 199, 0.1);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: 'IBM Plex Mono', monospace;
+      word-break: break-all;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    #codeSearchSidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #clinicalTrialsSidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .find-codes-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px;
+      background: transparent;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .find-codes-btn:hover { background: rgba(2, 132, 199, 0.08); }
+    .find-codes-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .add-all-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-dim);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .add-all-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .code-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .code-chip-code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      min-width: 36px;
+    }
+    .code-chip-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+      flex: 1;
+    }
+    .code-chip-add {
+      background: transparent;
+      border: 1px solid var(--accent2);
+      border-radius: 3px;
+      color: var(--accent);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      padding: 2px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .code-chip-add:hover { background: rgba(2, 132, 199, 0.1); }
+    .code-chip-add.added { color: var(--green); border-color: var(--green); cursor: default; }
+
+    .selected-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: rgba(2, 132, 199, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      margin: 3px 3px 3px 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+    }
+    .selected-chip-remove {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0;
+      line-height: 1;
+      opacity: 0.6;
+    }
+    .selected-chip-remove:hover { opacity: 1; }
+
+    .tab-bar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      position: sticky;
+      top: 77px;
+      z-index: 99;
+    }
+    .tab-bar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+    }
+    .tab {
+      padding: 14px 24px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--text-dim); border-bottom-color: var(--border); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab:focus { outline: none; }
+    .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    .site-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    body {
+      padding-bottom: 52px;
+    }
+
+    @media(max-width:900px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: none;
+        padding: 14px 12px;
+      }
+
+      .content {
+        padding: 14px 12px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* Tab bar: 2 rows of 3 */
+      .tab-bar-inner {
+        flex-wrap: wrap;
+      }
+
+      .tab {
+        flex: 0 0 33.333%;
+        justify-content: center;
+        padding: 11px 4px;
+        font-size: 12px;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="https://startuprx.us/dataexplorer/srxlogo-Sai-small.png" alt="StartupRx">
+          </div>
+          <div>
+            <div class="logo-text">Medical Data Explorer</div>
+            <div class="logo-sub">data.cms.gov data-api/v1</div>
+            <div class="logo-sub">AI-Powered; V7.21</div>
+          </div>
+        </div>
+        <div class="status-pill">
+          <div class="status-dot"></div>LIVE CMS DATA
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-bar">
+    <div class="tab-bar-inner">
+      <button class="tab active" onclick="selectDataset('inpatient',this)">🏥 Inpatient Procedures</button>
+      <button class="tab" onclick="selectDataset('outpatient',this)">🔬 Outpatient Procedures</button>
+      <button class="tab" onclick="selectDataset('physician',this)">👨‍⚕️ Physician Procedures</button>
+      <button class="tab" onclick="selectDataset('hospital_lookup',this)">🔎 Hospital Lookup</button>
+      <button class="tab" onclick="selectDataset('physician_lookup',this)">👤 Physician Lookup</button>
+      <button class="tab" onclick="selectDataset('clinical_trials',this)">🧪 Clinical Trials</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="main">
+
+      <!-- ── SIDEBAR ── -->
+      <div class="sidebar">
+
+        <!-- Code-search sidebar (Inpatient / Outpatient / Physician) -->
+        <div id="codeSearchSidebar">
+
+        <div>
+          <div class="section-label" id="searchLabel">DRG Code Search</div>
+          <div class="query-area">
+            <textarea id="nlQuery" placeholder="e.g. heart valve replacement, knee arthroplasty, spinal fusion"></textarea>
+          </div>
+          <button class="find-codes-btn" id="findCodesBtn" onclick="findCodes()">🔍 FIND CODES</button>
+        </div>
+
+        <div id="suggestionsSection" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div class="section-label" style="margin-bottom:0;" id="codeTypeLabel">DRG Codes</div>
+            <button class="add-all-btn" onclick="addAllCodes()">+ ADD ALL</button>
+          </div>
+          <div id="codeSuggestions"></div>
+        </div>
+
+        <div id="selectedSection" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div class="section-label" style="margin-bottom:0;">Selected Codes</div>
+            <button class="add-all-btn" onclick="clearCodes()" style="color:var(--red);border-color:rgba(220,38,38,0.4);">✕ CLEAR</button>
+          </div>
+          <div id="selectedCodes"></div>
+        </div>
+
+
+        <div>
+          <div class="section-label">Filters</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="filter-group">
+              <label>STATE</label>
+              <select id="stateFilter">
+                <option value="">All States</option>
+                <option>AL</option>
+                <option>AK</option>
+                <option>AZ</option>
+                <option>AR</option>
+                <option>CA</option>
+                <option>CO</option>
+                <option>CT</option>
+                <option>DE</option>
+                <option>FL</option>
+                <option>GA</option>
+                <option>HI</option>
+                <option>ID</option>
+                <option>IL</option>
+                <option>IN</option>
+                <option>IA</option>
+                <option>KS</option>
+                <option>KY</option>
+                <option>LA</option>
+                <option>ME</option>
+                <option>MD</option>
+                <option>MA</option>
+                <option>MI</option>
+                <option>MN</option>
+                <option>MS</option>
+                <option>MO</option>
+                <option>MT</option>
+                <option>NE</option>
+                <option>NV</option>
+                <option>NH</option>
+                <option>NJ</option>
+                <option>NM</option>
+                <option>NY</option>
+                <option>NC</option>
+                <option>ND</option>
+                <option>OH</option>
+                <option>OK</option>
+                <option>OR</option>
+                <option>PA</option>
+                <option>RI</option>
+                <option>SC</option>
+                <option>SD</option>
+                <option>TN</option>
+                <option>TX</option>
+                <option>UT</option>
+                <option>VT</option>
+                <option>VA</option>
+                <option>WA</option>
+                <option>WV</option>
+                <option>WI</option>
+                <option>WY</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="run-btn" id="runBtn" onclick="runQuery()">▶ RUN QUERY</button>
+
+        <div style="padding:10px 12px;background:rgba(217,119,6,0.05);border:1px solid rgba(217,119,6,0.2);border-left:3px solid rgba(217,119,6,0.5);border-radius:6px;font-size:11px;color:#b45309;font-family:'IBM Plex Mono',monospace;line-height:1.7;">
+          💡 Find codes first, select applicable or all, then Run Query
+        </div>
+
+        </div><!-- /codeSearchSidebar -->
+
+        <!-- Lookup sidebar (Hospital Lookup / Physician Lookup) -->
+        <div id="lookupSidebar" style="display:none">
+
+          <!-- ── HOSPITAL LOOKUP FORM ── -->
+          <div id="hospitalLookupForm">
+            <div class="section-label">Hospital Search</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="filter-group">
+                <label>HOSPITAL NAME</label>
+                <input id="hospName" type="text" placeholder="e.g. Mayo Clinic, Memorial" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;">
+              </div>
+              <div class="filter-group">
+                <label>STATE</label>
+                <select id="hospState">
+                  <option value="">All States</option>
+                  <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>CITY</label>
+                <input id="hospCity" type="text" placeholder="City" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;">
+              </div>
+            </div>
+            <button class="run-btn" style="margin-top:20px;" onclick="runLookup()">🔎 SEARCH HOSPITALS</button>
+          </div>
+
+          <!-- ── PHYSICIAN LOOKUP FORM ── -->
+          <div id="physicianLookupForm" style="display:none">
+            <div class="section-label">Physician Search</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="filter-group">
+                <label>LAST NAME</label>
+                <input id="physLast" type="text" placeholder="Last name" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;">
+              </div>
+              <div class="filter-group">
+                <label>FIRST NAME</label>
+                <input id="physFirst" type="text" placeholder="First name" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;">
+              </div>
+              <div class="filter-group">
+                <label>NPI (direct lookup)</label>
+                <input id="physNPI" type="text" placeholder="10-digit NPI number" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;">
+              </div>
+              <div class="filter-group">
+                <label>SPECIALTY</label>
+                <select id="physSpec">
+                  <option value="">All Specialties</option>
+                  <option value="Orthopaedic Surgery">Orthopedic Surgery</option>
+                  <option value="Cardiovascular Disease">Cardiology</option>
+                  <option value="Interventional Cardiology">Interventional Cardiology</option>
+                  <option value="Neurological Surgery">Neurological Surgery</option>
+                  <option value="Vascular Surgery">Vascular Surgery</option>
+                  <option value="Surgery">General Surgery</option>
+                  <option value="Thoracic Surgery (Cardiothoracic Vascular Surgery)">Thoracic Surgery</option>
+                  <option value="Ophthalmology">Ophthalmology</option>
+                  <option value="Urology">Urology</option>
+                  <option value="Neurology">Neurology</option>
+                  <option value="Anesthesiology">Anesthesiology</option>
+                  <option value="Diagnostic Radiology">Radiology</option>
+                  <option value="Sports Medicine">Sports Medicine</option>
+                  <option value="Emergency Medicine">Emergency Medicine</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>STATE</label>
+                <select id="physState">
+                  <option value="">All States</option>
+                  <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>CITY</label>
+                <input id="physCity" type="text" placeholder="City" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;">
+              </div>
+            </div>
+            <button class="run-btn" style="margin-top:20px;" onclick="runLookup()">🔎 SEARCH PHYSICIANS</button>
+          </div>
+
+        </div><!-- /lookupSidebar -->
+
+        <!-- Clinical Trials sidebar -->
+        <div id="clinicalTrialsSidebar" style="display:none">
+          <div>
+          <div class="section-label">Clinical Trials Search</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="filter-group">
+              <label>CONDITION / KEYWORD</label>
+              <input id="ctKeyword" type="text" placeholder="e.g. breast cancer, COVID-19, Alzheimer's">
+            </div>
+            <div class="filter-group">
+              <label>STATUS</label>
+              <select id="ctStatus">
+                <option value="">All Statuses</option>
+                <option value="RECRUITING">Recruiting</option>
+                <option value="ACTIVE_NOT_RECRUITING">Active, Not Recruiting</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="NOT_YET_RECRUITING">Not Yet Recruiting</option>
+                <option value="ENROLLING_BY_INVITATION">Enrolling by Invitation</option>
+                <option value="TERMINATED">Terminated</option>
+                <option value="WITHDRAWN">Withdrawn</option>
+                <option value="SUSPENDED">Suspended</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>STUDY TYPE</label>
+              <select id="ctStudyType">
+                <option value="">All Types</option>
+                <option value="INTERVENTIONAL">Interventional</option>
+                <option value="OBSERVATIONAL">Observational</option>
+                <option value="EXPANDED_ACCESS">Expanded Access</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:4px 0;">
+              <input type="checkbox" id="ctUsOnly" style="accent-color:var(--accent);width:14px;height:14px;cursor:pointer;">
+              <label for="ctUsOnly" style="font-size:11px;color:var(--text-dim);font-family:'IBM Plex Mono',monospace;cursor:pointer;letter-spacing:0.5px;">UNITED STATES ONLY</label>
+            </div>
+          </div>
+          </div>
+          <button class="run-btn" onclick="ctSearchNew()">🔎 SEARCH TRIALS</button>
+        </div><!-- /clinicalTrialsSidebar -->
+
+      </div>
+
+      <!-- ── CONTENT ── -->
+      <div class="content" id="content">
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title" id="emptyTitle">Medicare Inpatient Hospital Data</div>
+          <div class="empty-sub" id="emptySub">Search for DRG codes using the panel on the left, select the codes you want, then click Run Query.</div>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <div class="loading-text" id="loadingText">INITIALIZING...</div>
+        </div>
+
+        <div class="error-box" id="errorBox"></div>
+
+        <div class="stats-row" id="statsRow">
+          <div class="stat-card">
+            <div class="stat-value" id="statTotal">–</div>
+            <div class="stat-label" id="statTotalLabel">Records Returned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statAvgPayment">–</div>
+            <div class="stat-label" id="statAvgPaymentLabel">Avg Medicare Payment</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statTotalVol">–</div>
+            <div class="stat-label" id="statVolLabel">Total Volume</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statTopState" style="font-size:13px;line-height:1.3;">–</div>
+            <div class="stat-label" id="statTopLabel">Top Hospital</div>
+          </div>
+        </div>
+
+        <div class="ai-summary" id="aiSummary">
+          <div class="ai-summary-header">◆ AI ANALYSIS</div>
+          <div class="ai-summary-text" id="aiSummaryText"></div>
+        </div>
+
+        <div id="resultsArea" style="display:none;">
+          <div class="results-header">
+            <div class="results-count">Showing <span id="rowCount">0</span> results</div>
+            <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+          </div>
+          <div class="api-debug" id="apiDebug"></div>
+          <div class="table-wrap" style="margin-top:12px;overflow-x:auto;">
+            <table>
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="ctPagination" style="display:none;align-items:center;justify-content:center;gap:8px;padding:12px 0;">
+          <button id="ctFirstBtn" onclick="ctFirstPage()" class="export-btn" style="padding:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:13px;">◀◀</button>
+          <button id="ctPrevBtn"  onclick="ctPrevPage()"  class="export-btn" style="padding:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:13px;">◀</button>
+          <span id="ctPageInfo" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-muted);min-width:32px;text-align:center;">1</span>
+          <button id="ctNextBtn"  onclick="ctNextPage()"  class="export-btn" style="padding:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:13px;">▶</button>
+          <button id="ctLastBtn"  onclick="ctLastPage()"  class="export-btn" style="padding:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:13px;">▶▶</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="background:linear-gradient(to bottom,#ffffff,#c5e8fb);border-radius:6px;padding:4px;display:flex;">
+        <img src="https://startuprx.us/dataexplorer/srxlogo-blue-small.png" style="width:36px;height:36px;object-fit:contain;display:block;">
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);">Developed by <a href="https://startuprx.us" target="_blank" rel="noopener" class="footer-link" style="font-size:11px;font-weight:400;">StartupRx.us</a> with Claude and Gemini</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);">© 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    // ═══════════════════════════════════════════
+    // CONFIG — per official CMS API FAQ v1.6
+    // ═══════════════════════════════════════════
+    const PROXY = "https://startuprx.us/dataexplorer/proxy.php"; // <-- use your EXACT domain with https://
+
+    // All AI calls are GET — Cloudflare blocks POST
+    // AI logic runs server-side in proxy.php
+    const CMS_CATALOG = "https://data.cms.gov/data.json";
+    const CMS_API = "https://data.cms.gov/data-api/v1/dataset";
+
+    // Dataset titles as they appear in data.json
+    // CMS docs: always look up from catalog, never hardcode UUIDs
+    const DS_TITLES = {
+      inpatient: "Medicare Inpatient Hospitals - by Provider and Service",
+      physician: "Medicare Physician & Other Practitioners - by Provider and Service",
+      outpatient: "Medicare Outpatient Hospitals - by Provider and Service"
+    };
+    // Confirmed UUIDs (fallback if catalog lookup fails)
+    const DS_UUID_FALLBACK = {
+      inpatient: "690ddc6c-2767-4618-b277-420ffb2bf27c",
+      physician: "92396110-2aed-4d63-a6a2-5d6207d46a29",
+      outpatient: "ccbc9a44-40d4-46b4-a709-5caa59212e50"
+    };
+
+    // Column definitions (CMS field names confirmed from data dictionaries)
+    const DS_COLS = {
+      inpatient: [
+        { key: "Rndrng_Prvdr_Org_Name", label: "Hospital", type: "name" },
+        { key: "Rndrng_Prvdr_CCN", label: "CCN", type: "text" },
+        { key: "Rndrng_Prvdr_State_Abrvtn", label: "State", type: "badge" },
+        { key: "Rndrng_Prvdr_City", label: "City", type: "text" },
+        { key: "DRG_Cd", label: "DRG", type: "badge" },
+        { key: "Tot_Dschrgs", label: "Discharges", type: "number" },
+        { key: "Avg_Mdcr_Pymt_Amt", label: "Avg Medicare Pmt", type: "currency" },
+        { key: "Avg_Tot_Pymt_Amt", label: "Avg Total Pmt", type: "currency" },
+        { key: "Avg_Submtd_Cvrd_Chrg", label: "Avg Covered Chg", type: "currency" },
+      ],
+      physician: [
+        { key: "Rndrng_Prvdr_Last_Org_Name", label: "Provider", type: "name" },
+        { key: "Rndrng_Prvdr_First_Name", label: "First Name", type: "text" },
+        { key: "Rndrng_NPI", label: "NPI", type: "text" },
+        { key: "Rndrng_Prvdr_State_Abrvtn", label: "State", type: "badge" },
+        { key: "Rndrng_Prvdr_City", label: "City", type: "text" },
+        { key: "Rndrng_Prvdr_Type", label: "Specialty", type: "text" },
+        { key: "HCPCS_Cd", label: "HCPCS", type: "badge" },
+        { key: "Tot_Srvcs", label: "Services", type: "number" },
+        { key: "Tot_Benes", label: "Beneficiaries", type: "number" },
+        { key: "Avg_Mdcr_Pymt_Amt", label: "Avg Payment", type: "currency" },
+      ],
+      outpatient: [
+        { key: "Rndrng_Prvdr_Org_Name", label: "Hospital", type: "name" },
+        { key: "Rndrng_Prvdr_CCN", label: "CCN", type: "text" },
+        { key: "Rndrng_Prvdr_State_Abrvtn", label: "State", type: "badge" },
+        { key: "Rndrng_Prvdr_City", label: "City", type: "text" },
+        { key: "APC_Cd", label: "APC Code", type: "badge" },
+        { key: "CAPC_Srvcs", label: "Services", type: "number" },
+        { key: "Avg_Mdcr_Pymt_Amt", label: "Avg Medicare Pmt", type: "currency" },
+        { key: "Avg_Mdcr_Alowd_Amt", label: "Avg Allowed Amt", type: "currency" },
+        { key: "Avg_Tot_Sbmtd_Chrgs", label: "Avg Submitted Chg", type: "currency" },
+      ]
+    };
+
+    let currentDS = "inpatient";
+    let currentData = [];
+    let uuidCache = {};
+    let suggestedCodes = [];
+    let selectedCodes  = {};
+
+    // ── UI ─────────────────────────────────────
+    function selectDataset(key, btn) {
+      currentDS = key;
+      document.querySelectorAll('.tab-bar .tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      suggestedCodes = [];
+      selectedCodes = {};
+      document.getElementById('suggestionsSection').style.display = 'none';
+      document.getElementById('selectedSection').style.display = 'none';
+      document.getElementById('resultsArea').style.display = 'none';
+      document.getElementById('statsRow').classList.remove('visible');
+      document.getElementById('errorBox').classList.remove('visible');
+      document.getElementById('emptyState').style.display = '';
+      document.getElementById('ctPagination').style.display = 'none';
+
+      const isLookup = key === 'hospital_lookup' || key === 'physician_lookup';
+      const isCT = key === 'clinical_trials';
+      document.getElementById('codeSearchSidebar').style.display = (!isLookup && !isCT) ? '' : 'none';
+      document.getElementById('lookupSidebar').style.display = isLookup ? '' : 'none';
+      document.getElementById('clinicalTrialsSidebar').style.display = isCT ? '' : 'none';
+
+      if (isCT) {
+        document.getElementById('emptyState').querySelector('.empty-icon').textContent = '🧪';
+        document.getElementById('emptyTitle').textContent = 'Clinical Trials Explorer';
+        document.getElementById('emptySub').textContent = 'Search active and completed clinical trials from ClinicalTrials.gov. Filter by status, phase, study type, and more.';
+        document.getElementById('statTotalLabel').textContent = 'Total Results';
+        document.getElementById('statAvgPaymentLabel').textContent = 'Recruiting (this page)';
+        document.getElementById('statVolLabel').textContent = 'Avg Enrollment';
+        document.getElementById('statTopLabel').textContent = 'Top Sponsor';
+      } else if (isLookup) {
+        document.getElementById('hospitalLookupForm').style.display  = key === 'hospital_lookup'  ? '' : 'none';
+        document.getElementById('physicianLookupForm').style.display = key === 'physician_lookup' ? '' : 'none';
+        const titles = {
+          hospital_lookup:  { title: 'Hospital Directory',  sub: 'Search hospitals by name, state, city, or type. Powered by NPPES NPI Registry.' },
+          physician_lookup: { title: 'Physician Directory', sub: 'Search physicians by name, NPI, specialty, or location. Powered by NPPES NPI Registry.' }
+        }[key];
+        document.getElementById('emptyTitle').textContent = titles.title;
+        document.getElementById('emptySub').textContent   = titles.sub;
+        document.getElementById('emptyState').querySelector('.empty-icon').textContent = key === 'hospital_lookup' ? '🏥' : '👤';
+        document.getElementById('statTotalLabel').textContent = 'Records Returned';
+        document.getElementById('statAvgPaymentLabel').textContent = 'Avg Medicare Payment';
+      } else {
+        document.getElementById('emptyState').querySelector('.empty-icon').textContent = '🔍';
+        const ctx = {
+          inpatient:  { title: 'Medicare Inpatient Hospital Data',      sub: 'Search for DRG codes using the panel on the left, select the codes you want, then click Run Query.',  searchLabel: 'DRG Code Search',   codeLabel: 'DRG Codes',   placeholder: 'e.g. heart valve, knee replacement, spinal fusion', topLabel: 'Top Hospital',  volLabel: 'Total Discharges' },
+          outpatient: { title: 'Medicare Outpatient Hospital Data',     sub: 'Search for APC codes using the panel on the left, select the codes you want, then click Run Query.',  searchLabel: 'APC Code Search',   codeLabel: 'APC Codes',   placeholder: 'e.g. colonoscopy, cataract surgery, joint injection', topLabel: 'Top Facility',  volLabel: 'Total Services'   },
+          physician:  { title: 'Medicare Physician & Supplier Data',    sub: 'Search for HCPCS codes using the panel on the left, select the codes you want, then click Run Query.',searchLabel: 'HCPCS Code Search', codeLabel: 'HCPCS Codes', placeholder: 'e.g. cardiac catheterization, knee arthroscopy',      topLabel: 'Top Provider',  volLabel: 'Total Services'   }
+        }[key];
+        document.getElementById('emptyTitle').textContent    = ctx.title;
+        document.getElementById('emptySub').textContent      = ctx.sub;
+        document.getElementById('searchLabel').textContent   = ctx.searchLabel;
+        document.getElementById('codeTypeLabel').textContent = ctx.codeLabel;
+        document.getElementById('nlQuery').placeholder       = ctx.placeholder;
+        document.getElementById('statTopLabel').textContent  = ctx.topLabel;
+        document.getElementById('statVolLabel').textContent  = ctx.volLabel;
+        document.getElementById('statTotalLabel').textContent = 'Records Returned';
+        document.getElementById('statAvgPaymentLabel').textContent = 'Avg Medicare Payment';
+      }
+    }
+    // ── LOOKUP (Hospital / Physician) ──────────────────────────
+    async function runLookup() {
+      const isHospital = currentDS === 'hospital_lookup';
+      document.getElementById('errorBox').classList.remove('visible');
+      showLoading('SEARCHING NPPES REGISTRY...');
+      try {
+        let url = PROXY + (isHospital ? '?target=hospital_lookup' : '?target=physician_lookup');
+
+        if (isHospital) {
+          const name  = document.getElementById('hospName').value.trim();
+          const state = document.getElementById('hospState').value;
+          const city  = document.getElementById('hospCity').value.trim();
+          if (!name && !state && !city) throw new Error('Enter at least one search field.');
+          if (name)  url += '&name='  + encodeURIComponent(name);
+          if (state) url += '&state=' + encodeURIComponent(state);
+          if (city)  url += '&city='  + encodeURIComponent(city);
+        } else {
+          const last  = document.getElementById('physLast').value.trim();
+          const first = document.getElementById('physFirst').value.trim();
+          const npi   = document.getElementById('physNPI').value.trim();
+          const spec  = document.getElementById('physSpec').value;
+          const state = document.getElementById('physState').value;
+          const city  = document.getElementById('physCity').value.trim();
+          if (!last && !npi && !spec && !state && !city) throw new Error('Enter at least one search field (name, NPI, specialty, state, or city).');
+          if (npi)   url += '&npi='   + encodeURIComponent(npi);
+          if (last)  url += '&last='  + encodeURIComponent(last);
+          if (first) url += '&first=' + encodeURIComponent(first);
+          if (spec)  url += '&spec='  + encodeURIComponent(spec);
+          if (state) url += '&state=' + encodeURIComponent(state);
+          if (city)  url += '&city='  + encodeURIComponent(city);
+        }
+        url += '&_=' + Date.now();
+
+        const resp = await fetch(url, { cache: 'no-store' });
+        const data = await resp.json();
+        if (data.error) throw new Error(data.error);
+        const results = data.results || [];
+        if (!results.length) throw new Error('No results found. Try broader search criteria.');
+        renderLookupResults(results, isHospital);
+      } catch(e) {
+        showError(e.message || String(e));
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function renderLookupResults(results, isHospital) {
+      if (isHospital) {
+        document.getElementById('tableHead').innerHTML = `<tr>
+          <th>#</th><th>Hospital Name</th><th>NPI</th><th>Type</th>
+          <th>City</th><th>State</th><th>Zip</th>
+        </tr>`;
+        document.getElementById('tableBody').innerHTML = results.map((r, i) => {
+          const addr = r.addresses?.find(a => a.address_purpose === 'LOCATION') || r.addresses?.[0] || {};
+          const tax  = r.taxonomies?.find(t => t.primary) || r.taxonomies?.[0] || {};
+          const name = r.basic?.organization_name || '—';
+          const npi  = r.number || '';
+          const href = `https://npiregistry.cms.hhs.gov/provider-view/${npi}`;
+          return `<tr>
+            <td class="number">${i+1}</td>
+            <td class="hospital"><a href="${href}" target="_blank" rel="noopener" class="provider-link">${name}</a></td>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:12px;">${npi}</td>
+            <td>${tax.desc || '—'}</td>
+            <td>${addr.city || '—'}</td>
+            <td><span class="badge badge-blue">${addr.state || '—'}</span></td>
+            <td>${(addr.postal_code || '').slice(0, 5) || '—'}</td>
+          </tr>`;
+        }).join('');
+      } else {
+        document.getElementById('tableHead').innerHTML = `<tr>
+          <th>#</th><th>Last Name</th><th>First Name</th><th>NPI</th>
+          <th>Credentials</th><th>Specialty</th><th>City</th><th>State</th>
+        </tr>`;
+        document.getElementById('tableBody').innerHTML = results.map((r, i) => {
+          const addr = r.addresses?.find(a => a.address_purpose === 'LOCATION') || r.addresses?.[0] || {};
+          const tax  = r.taxonomies?.find(t => t.primary) || r.taxonomies?.[0] || {};
+          const npi  = r.number || '';
+          const href = `https://npiregistry.cms.hhs.gov/provider-view/${npi}`;
+          const last = r.basic?.last_name || r.basic?.organization_name || '—';
+          const first= r.basic?.first_name || '';
+          const cred = r.basic?.credential || '';
+          return `<tr>
+            <td class="number">${i+1}</td>
+            <td class="hospital"><a href="${href}" target="_blank" rel="noopener" class="provider-link">${last}</a></td>
+            <td>${first}</td>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:12px;">${npi}</td>
+            <td><span class="badge badge-blue">${cred || '—'}</span></td>
+            <td>${tax.desc || '—'}</td>
+            <td>${addr.city || '—'}</td>
+            <td><span class="badge badge-blue">${addr.state || '—'}</span></td>
+          </tr>`;
+        }).join('');
+      }
+      // Store for CSV export
+      currentData = results;
+      document.getElementById('rowCount').textContent = results.length.toLocaleString();
+      document.getElementById('statsRow').classList.remove('visible');
+      document.getElementById('resultsArea').style.display = 'block';
+    }
+
+    function setExample(el) { document.getElementById('nlQuery').value = el.textContent.trim(); }
+
+    function showLoading(msg) {
+      document.getElementById('emptyState').style.display = 'none';
+      document.getElementById('loading').classList.add('visible');
+      document.getElementById('loadingText').textContent = msg;
+      document.getElementById('resultsArea').style.display = 'none';
+      document.getElementById('aiSummary').classList.remove('visible');
+      document.getElementById('statsRow').classList.remove('visible');
+      document.getElementById('errorBox').classList.remove('visible');
+    }
+    function hideLoading() { document.getElementById('loading').classList.remove('visible'); }
+    function showError(msg) {
+      hideLoading();
+      const b = document.getElementById('errorBox');
+      b.innerHTML = '⚠ ' + msg;
+      b.classList.add('visible');
+      console.error('CMS Explorer error:', msg);
+    }
+
+    function debugLog(msg) {
+      console.log('[CMS Debug]', msg);
+      const el = document.getElementById('apiDebug');
+      if (el) el.textContent = msg;
+    }
+
+    // ── STEP 1: Get UUID from CMS data.json catalog ──
+    // Routed through proxy.php?target=cms_catalog to avoid CORS blocks
+    async function getUUID(dsKey) {
+      if (uuidCache[dsKey]) return uuidCache[dsKey];
+      // Use confirmed UUIDs directly — skip slow catalog lookup
+      if (DS_UUID_FALLBACK[dsKey]) {
+        uuidCache[dsKey] = DS_UUID_FALLBACK[dsKey];
+        return DS_UUID_FALLBACK[dsKey];
+      }
+      const title = DS_TITLES[dsKey];
+
+      const resp = await fetch(PROXY + '?target=cms_catalog');
+      if (!resp.ok) throw new Error(`Cannot reach CMS catalog (HTTP ${resp.status}).<br>Check proxy.php is uploaded and your server can reach data.cms.gov.`);
+      const catalog = await resp.json();
+
+      // Search for dataset by partial title match
+      const titleWords = title.toLowerCase().split(' - ')[0].split(' ').slice(0, 4).join(' ');
+
+      for (const ds of (catalog.dataset || [])) {
+        if (!ds.title) continue;
+        if (!ds.title.toLowerCase().includes(titleWords)) continue;
+
+        // Per CMS docs: find distribution with format=API and description=latest
+        for (const d of (ds.distribution || [])) {
+          if (d.format === "API" && d.description === "latest" && d.accessURL) {
+            const m = d.accessURL.match(/dataset\/([a-f0-9\-]{36})\/data/i);
+            if (m) { uuidCache[dsKey] = m[1]; return m[1]; }
+          }
+        }
+        // Fallback: parse identifier URL
+        if (ds.identifier) {
+          const m = ds.identifier.match(/dataset\/([a-f0-9\-]{36})/i);
+          if (m) { uuidCache[dsKey] = m[1]; return m[1]; }
+        }
+      }
+      throw new Error(`Dataset not found in CMS catalog for: "${title}".<br>The title may have changed. Visit <a href="https://data.cms.gov" target="_blank" style="color:var(--accent)">data.cms.gov</a> to find the current dataset name.`);
+    }
+
+    // ── CODE SEARCH STATE ──
+
+    // ── STEP 2: Find DRG/HCPCS codes via AI ──
+    async function findCodes() {
+      const nlq = document.getElementById('nlQuery').value.trim();
+      if (!nlq) return;
+      const btn = document.getElementById('findCodesBtn');
+      btn.disabled = true; btn.textContent = 'SEARCHING...';
+      document.getElementById('errorBox').classList.remove('visible');
+      try {
+        const url = PROXY + '?target=ai_query'
+          + '&dataset=' + encodeURIComponent(currentDS)
+          + '&q=' + encodeURIComponent(nlq.substring(0, 150))
+          + '&_=' + Date.now();
+        const resp = await fetch(url, { cache: 'no-store' });
+        const txt  = (await resp.text()).trim();
+        let parsed;
+        try { parsed = JSON.parse(txt); } catch(e) {
+          throw new Error('Invalid response from AI: ' + txt.substring(0, 100));
+        }
+        if (parsed.error) throw new Error(parsed.error);
+        suggestedCodes = parsed.codes || [];
+        if (!suggestedCodes.length) {
+          const dsLabel = currentDS === 'outpatient' ? 'outpatient APC' : currentDS === 'inpatient' ? 'inpatient DRG' : 'physician HCPCS';
+          throw new Error(`No ${dsLabel} codes found for "${nlq}". Try a different procedure or condition (e.g. colonoscopy, knee replacement, cataract).`);
+        }
+        renderSuggestions();
+      } catch(e) {
+        showError('Code search failed: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '🔍 FIND CODES';
+      }
+    }
+
+    function renderSuggestions() {
+      const el = document.getElementById('codeSuggestions');
+      el.innerHTML = suggestedCodes.map((c, i) => {
+        const isAdded = !!selectedCodes[c.code];
+        return `<div class="code-chip">
+          <span class="code-chip-code">${c.code}</span>
+          <span class="code-chip-desc">${c.desc}</span>
+          <button class="code-chip-add ${isAdded ? 'added' : ''}"
+            onclick="addCode(${i})"
+            ${isAdded ? 'disabled' : ''}>
+            ${isAdded ? '✓' : '+ Add'}
+          </button>
+        </div>`;
+      }).join('');
+      document.getElementById('suggestionsSection').style.display = 'block';
+    }
+
+    function addCode(idx) {
+      const c = suggestedCodes[idx];
+      selectedCodes[c.code] = c.desc;
+      renderSuggestions();
+      renderSelected();
+    }
+
+    function addAllCodes() {
+      suggestedCodes.forEach(c => { selectedCodes[c.code] = c.desc; });
+      renderSuggestions();
+      renderSelected();
+    }
+
+    function removeCode(code) {
+      delete selectedCodes[code];
+      renderSuggestions();
+      renderSelected();
+    }
+
+    function clearCodes() {
+      selectedCodes = {};
+      renderSuggestions();
+      renderSelected();
+    }
+
+    function renderSelected() {
+      const codes = Object.entries(selectedCodes);
+      const el = document.getElementById('selectedCodes');
+      el.innerHTML = codes.map(([code, desc]) =>
+        `<span class="selected-chip" title="${desc}">
+          ${code}
+          <button class="selected-chip-remove" onclick="removeCode('${code}')">✕</button>
+        </span>`
+      ).join('');
+      document.getElementById('selectedSection').style.display = codes.length ? 'block' : 'none';
+    }
+
+    // ── STEP 3: Build API URL for a single code ──
+    function buildURL(uuid, code) {
+      const size  = 50;
+      const state = document.getElementById('stateFilter').value.trim();
+      const p = new URLSearchParams();
+      p.set('size', size);
+      p.set('offset', 0);
+      if (state) p.set('filter[Rndrng_Prvdr_State_Abrvtn]', state);
+      const codeField = currentDS === 'inpatient'  ? 'DRG_Cd'
+                      : currentDS === 'outpatient' ? 'APC_Cd' : 'HCPCS_Cd';
+      if (code) p.set('filter[' + codeField + ']', code);
+      // Outpatient: CMS API puts empty-value rows first on numeric descending sort,
+      // so skip API sort and let client-side sort handle it after stripping empty rows.
+      if (currentDS !== 'outpatient') {
+        const sortField = currentDS === 'inpatient' ? '-Tot_Dschrgs' : '-Tot_Srvcs';
+        p.set('sort', sortField);
+      }
+      return `${CMS_API}/${uuid}/data?${p.toString()}`;
+    }
+
+    async function fetchCode(uuid, code) {
+      const url = buildURL(uuid, code);
+      const proxyUrl = PROXY + '?target=cms&url=' + encodeURIComponent(url) + '&_=' + Date.now();
+      const resp = await fetch(proxyUrl, { cache: 'no-store' });
+      if (!resp.ok) return [];
+      const json = await resp.json().catch(() => []);
+      return Array.isArray(json) ? json : (json.data || []);
+    }
+
+    // ── GROUP BY PROVIDER ──
+    // Merges duplicate rows for the same hospital/provider across multiple code queries.
+    // Sums volume, averages payment, concatenates codes.
+    function groupByProvider(rows) {
+      if (!rows.length) return rows;
+      const volKey  = currentDS === 'inpatient'  ? 'Tot_Dschrgs'
+                    : currentDS === 'outpatient' ? 'CAPC_Srvcs' : 'Tot_Srvcs';
+      const idKey   = currentDS === 'physician'  ? 'Rndrng_NPI' : 'Rndrng_Prvdr_CCN';
+      const codeKey = currentDS === 'inpatient'  ? 'DRG_Cd'
+                    : currentDS === 'outpatient' ? 'APC_Cd' : 'HCPCS_Cd';
+
+      const map = new Map();
+      rows.forEach(row => {
+        const id = row[idKey] || row['Rndrng_Prvdr_Org_Name'] || row['Rndrng_Prvdr_Last_Org_Name'] || Math.random();
+        if (!map.has(id)) {
+          map.set(id, { ...row, _codes: [], _vol: 0, _pmtSum: 0, _pmtN: 0 });
+        }
+        const e = map.get(id);
+        const code = String(row[codeKey] || '').trim();
+        if (code && !e._codes.includes(code)) e._codes.push(code);
+        e._vol += parseInt(row[volKey]) || 0;
+        const pmt = parseFloat(row['Avg_Mdcr_Pymt_Amt']);
+        if (!isNaN(pmt) && pmt > 0) { e._pmtSum += pmt; e._pmtN++; }
+      });
+
+      return [...map.values()].map(e => {
+        const out = { ...e };
+        out[volKey] = e._vol;
+        out['Avg_Mdcr_Pymt_Amt'] = e._pmtN ? (e._pmtSum / e._pmtN).toFixed(2) : null;
+        out[codeKey] = e._codes.join(', ');
+        delete out._codes; delete out._vol; delete out._pmtSum; delete out._pmtN;
+        return out;
+      });
+    }
+
+    // ── MAIN RUNNER ──
+    async function runQuery() {
+      const allCodes = Object.keys(selectedCodes);
+      // Reject plain-word codes — valid DRG/HCPCS codes contain at least one digit
+      let codes = allCodes.filter(c => /\d/.test(c));
+      // CMS inpatient DRG codes are always 3-digit zero-padded strings (e.g. "025" not "25")
+      if (currentDS === 'inpatient') codes = codes.map(c => c.padStart(3, '0'));
+      if (!codes.length) {
+        showError('No valid codes selected. Please do a code search and select codes.');
+        return;
+      }
+      showLoading('FETCHING CMS CATALOG...');
+      document.getElementById('runBtn').disabled = true;
+      try {
+        const uuid = await getUUID(currentDS);
+        showLoading(`QUERYING ${codes.length} CODE(S)...`);
+        const results = await Promise.all(codes.map(c => fetchCode(uuid, c)));
+        const merged  = results.flat();
+        if (!merged.length) throw new Error('No results for selected codes. Try a different state filter or dataset.');
+        // Log first row keys to console so field names can be verified
+        if (merged.length) console.log('[CMS fields]', Object.keys(merged[0]));
+        // Deduplicate: one row per hospital/provider, aggregating across codes
+        const volField = currentDS === 'inpatient' ? 'Tot_Dschrgs'
+          : currentDS === 'outpatient' ? 'CAPC_Srvcs' : 'Tot_Srvcs';
+        // For outpatient, drop rows where the volume field is empty (CMS API artifact)
+        const cleaned = currentDS === 'outpatient'
+          ? merged.filter(r => r[volField] !== '' && r[volField] != null)
+          : merged;
+        const rows = groupByProvider(cleaned);
+        rows.sort((a, b) => (parseInt(b[volField]) || 0) - (parseInt(a[volField]) || 0));
+        currentData = rows;
+        renderResults(rows);
+      } catch(e) {
+        showError(e.message || String(e));
+      } finally {
+        document.getElementById('runBtn').disabled = false;
+        hideLoading();
+      }
+    }
+
+    // ── RENDER ──
+    function renderResults(rows) {
+      const allCols = DS_COLS[currentDS];
+      const firstRow = rows[0];
+      // Only show columns that exist in the data
+      const cols = allCols.filter(c => c.key in firstRow);
+      if (!cols.length) {
+        // Fallback: show whatever columns exist
+        const keys = Object.keys(firstRow).slice(0, 10);
+        renderGeneric(rows, keys);
+        return;
+      }
+
+      updateStats(rows, cols);
+
+      document.getElementById('tableHead').innerHTML =
+        '<tr><th>#</th>' + cols.map(c => `<th>${c.label}</th>`).join('') + '</tr>';
+
+      document.getElementById('tableBody').innerHTML = rows.map((row, i) =>
+        '<tr><td class="number">' + (i + 1) + '</td>' + cols.map(c => {
+          const v = row[c.key];
+          if (v === undefined || v === null || v === '') return '<td style="color:var(--text-muted)">—</td>';
+          if (c.type === 'number') return `<td class="number">${parseInt(v).toLocaleString()}</td>`;
+          if (c.type === 'currency') return `<td class="number">$${parseFloat(v).toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>`;
+          if (c.type === 'name') {
+            const id = currentDS === 'physician' ? row['Rndrng_NPI'] : row['Rndrng_Prvdr_CCN'];
+            const href = currentDS === 'physician'
+              ? `https://npiregistry.cms.hhs.gov/provider-view/${id}`
+              : `https://www.medicare.gov/care-compare/details/hospital/${id}`;
+            return id
+              ? `<td class="hospital"><a href="${href}" target="_blank" rel="noopener" class="provider-link">${v}</a></td>`
+              : `<td class="hospital">${v}</td>`;
+          }
+          if (c.type === 'badge') {
+            const parts = String(v).split(',').map(s => s.trim()).filter(Boolean);
+            return `<td>${parts.map(p => `<span class="badge badge-blue">${p}</span>`).join(' ')}</td>`;
+          }
+          const s = String(v); return `<td title="${s}">${s.length > 55 ? s.slice(0, 55) + '…' : s}</td>`;
+        }).join('') + '</tr>'
+      ).join('');
+
+      document.getElementById('rowCount').textContent = rows.length.toLocaleString();
+      document.getElementById('resultsArea').style.display = 'block';
+    }
+
+    function renderGeneric(rows, keys) {
+      document.getElementById('tableHead').innerHTML =
+        '<tr>' + keys.map(k => `<th>${k}</th>`).join('') + '</tr>';
+      document.getElementById('tableBody').innerHTML = rows.map(row =>
+        '<tr>' + keys.map(k => `<td>${row[k] ?? '—'}</td>`).join('') + '</tr>'
+      ).join('');
+      document.getElementById('rowCount').textContent = rows.length.toLocaleString();
+      document.getElementById('resultsArea').style.display = 'block';
+      document.getElementById('statsRow').classList.remove('visible');
+    }
+
+    function updateStats(rows, cols) {
+      document.getElementById('statTotal').textContent = rows.length.toLocaleString();
+
+      const payCol = cols.find(c => c.key === 'Avg_Mdcr_Pymt_Amt');
+      if (payCol) {
+        const vals = rows.map(r => parseFloat(r[payCol.key])).filter(v => !isNaN(v));
+        if (vals.length) {
+          const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+          document.getElementById('statAvgPayment').textContent = '$' + avg.toLocaleString('en-US', { maximumFractionDigits: 0 });
+        }
+      }
+
+      const volCol = cols.find(c => c.key === 'Tot_Dschrgs' || c.key === 'Tot_Srvcs' || c.key === 'CAPC_Srvcs' || c.key === 'Bene_Cnt');
+      if (volCol) {
+        const tot = rows.reduce((s, r) => s + (parseInt(r[volCol.key]) || 0), 0);
+        document.getElementById('statTotalVol').textContent = tot.toLocaleString();
+      }
+
+      const nameKey = currentDS === 'physician' ? 'Rndrng_Prvdr_Last_Org_Name' : 'Rndrng_Prvdr_Org_Name';
+      const volKey  = currentDS === 'inpatient' ? 'Tot_Dschrgs' : currentDS === 'outpatient' ? 'CAPC_Srvcs' : 'Tot_Srvcs';
+      const topRow  = rows.reduce((best, r) => (parseInt(r[volKey])||0) > (parseInt(best[volKey])||0) ? r : best, rows[0]);
+      const topName = topRow ? (topRow[nameKey] || '–') : '–';
+      document.getElementById('statTopState').textContent = topName.length > 28 ? topName.slice(0, 27) + '…' : topName;
+
+      document.getElementById('statsRow').classList.add('visible');
+    }
+
+    // ── AI SUMMARY ──
+    async function aiSummary(rows, cfg) {
+      try {
+        // Send only summary stats, not full row data (avoids 414)
+        const firstRow = rows[0] || {};
+        const topName = firstRow['Rndrng_Prvdr_Org_Name'] || firstRow['Rndrng_Prvdr_Last_Org_Name'] || '';
+        const topVol = firstRow['Tot_Dschrgs'] || firstRow['Tot_Srvcs'] || '';
+        const topSt = firstRow['Rndrng_Prvdr_State_Abrvtn'] || '';
+        const avgPmt = document.getElementById('statAvgPayment').textContent;
+        const sumUrl = PROXY + '?target=ai_summary'
+          + '&dataset=' + encodeURIComponent(currentDS)
+          + '&desc=' + encodeURIComponent((cfg?.description || 'General').substring(0, 80))
+          + '&total=' + rows.length
+          + '&avg_pmt=' + encodeURIComponent(avgPmt)
+          + '&top_state=' + encodeURIComponent(topSt)
+          + '&top_name=' + encodeURIComponent(topName.substring(0, 40))
+          + '&top_vol=' + encodeURIComponent(topVol);
+        const sumResp = await fetch(sumUrl);
+        const sumData = await sumResp.json();
+        const txt = sumData.summary || '';
+        if (txt) {
+          document.getElementById('aiSummaryText').textContent = txt;
+          document.getElementById('aiSummary').classList.add('visible');
+        }
+      } catch (e) { /* silent */ }
+    }
+
+    // ── CLINICAL TRIALS ──
+    let ctAllTokens = [null]; // ctAllTokens[i] = starting token for page i+1
+    let ctCurrentPageIdx = 0;
+    let ctNextPageToken = null;
+
+    function ctSearchNew() {
+      ctAllTokens = [null];
+      ctCurrentPageIdx = 0;
+      ctNextPageToken = null;
+      runClinicalTrialsSearch();
+    }
+
+    function ctFirstPage() {
+      if (ctCurrentPageIdx === 0) return;
+      ctCurrentPageIdx = 0;
+      runClinicalTrialsSearch();
+    }
+
+    function ctPrevPage() {
+      if (ctCurrentPageIdx === 0) return;
+      ctCurrentPageIdx--;
+      runClinicalTrialsSearch();
+    }
+
+    function ctNextPage() {
+      if (!ctNextPageToken) return;
+      ctCurrentPageIdx++;
+      if (ctCurrentPageIdx >= ctAllTokens.length) ctAllTokens.push(ctNextPageToken);
+      runClinicalTrialsSearch();
+    }
+
+    async function ctLastPage() {
+      if (ctCurrentPageIdx < ctAllTokens.length - 1) {
+        ctCurrentPageIdx = ctAllTokens.length - 1;
+        runClinicalTrialsSearch();
+        return;
+      }
+      if (!ctNextPageToken) return;
+      document.getElementById('ctLastBtn').disabled = true;
+      let token = ctNextPageToken;
+      let lastStudies = null;
+      let lastTotal = null;
+      try {
+        for (let hop = 0; hop < 10 && token; hop++) {
+          const keyword   = document.getElementById('ctKeyword').value.trim();
+          const status    = document.getElementById('ctStatus').value;
+          const studyType = document.getElementById('ctStudyType').value;
+          const usOnly    = document.getElementById('ctUsOnly').checked;
+          const p = new URLSearchParams();
+          if (keyword)   p.set('query.term', keyword);
+          if (status)    p.set('filter.overallStatus', status);
+          if (studyType) p.set('filter.studyType', studyType);
+          if (usOnly)    p.set('query.locn', 'United States');
+          p.set('pageSize', 25);
+          p.set('countTotal', 'true');
+          p.set('pageToken', token);
+          const resp = await fetch('https://clinicaltrials.gov/api/v2/studies?' + p.toString(), { cache: 'no-store' });
+          if (!resp.ok) throw new Error('API error ' + resp.status);
+          const data = await resp.json();
+          ctCurrentPageIdx++;
+          ctAllTokens.push(token);
+          token = data.nextPageToken || null;
+          ctNextPageToken = token;
+          lastStudies = (data.studies || []).map(extractStudyRow);
+          lastTotal = data.totalCount;
+        }
+        if (lastStudies) { currentData = lastStudies; renderClinicalTrialsResults(lastStudies, lastTotal); }
+      } catch(e) { showError(e.message || String(e)); }
+    }
+
+    async function runClinicalTrialsSearch() {
+      const keyword   = document.getElementById('ctKeyword').value.trim();
+      const status    = document.getElementById('ctStatus').value;
+      const studyType = document.getElementById('ctStudyType').value;
+      const usOnly    = document.getElementById('ctUsOnly').checked;
+
+      if (!keyword && !status && !studyType) {
+        showError('Enter at least a keyword, status, or study type.');
+        return;
+      }
+
+      showLoading('SEARCHING CLINICALTRIALS.GOV...');
+      try {
+        const params = new URLSearchParams();
+        if (keyword)   params.set('query.term', keyword);
+        if (status)    params.set('filter.overallStatus', status);
+        if (studyType) params.set('filter.studyType', studyType);
+        if (usOnly)    params.set('query.locn', 'United States');
+        params.set('pageSize', 25);
+        params.set('countTotal', 'true');
+        const currentToken = ctAllTokens[ctCurrentPageIdx];
+        if (currentToken) params.set('pageToken', currentToken);
+
+        const url = 'https://clinicaltrials.gov/api/v2/studies?' + params.toString();
+        const resp = await fetch(url, { cache: 'no-store' });
+        if (!resp.ok) throw new Error('ClinicalTrials.gov API error (' + resp.status + ')');
+        const data = await resp.json();
+
+        const studies = (data.studies || []).map(extractStudyRow);
+        ctNextPageToken = data.nextPageToken || null;
+
+        if (!studies.length) throw new Error('No trials found. Try different keywords or remove filters.');
+
+        currentData = studies;
+        renderClinicalTrialsResults(studies, data.totalCount);
+      } catch(e) {
+        showError(e.message || String(e));
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function extractStudyRow(study) {
+      const proto  = study.protocolSection || {};
+      const ident  = proto.identificationModule || {};
+      const stat   = proto.statusModule || {};
+      const design = proto.designModule || {};
+      const cond   = proto.conditionsModule || {};
+      const spons  = proto.sponsorCollaboratorsModule || {};
+      return {
+        nctId:      ident.nctId || '',
+        title:      ident.briefTitle || '',
+        status:     stat.overallStatus || '',
+        phase:      (design.phases || []).map(p => p.replace(/_/g, ' ')).join(', ') || 'N/A',
+        conditions: (cond.conditions || []).slice(0, 2).join('; ') || '—',
+        sponsor:    (spons.leadSponsor || {}).name || '—',
+        enrollment: (design.enrollmentInfo || {}).count ?? '—',
+        startDate:  (stat.startDateStruct || {}).date || '—',
+      };
+    }
+
+    const CT_STATUS_BADGE = {
+      RECRUITING:              'badge-green',
+      ACTIVE_NOT_RECRUITING:   'badge-yellow',
+      ENROLLING_BY_INVITATION: 'badge-green',
+      COMPLETED:               'badge-blue',
+      NOT_YET_RECRUITING:      'badge-blue',
+      TERMINATED:              'badge-red',
+      WITHDRAWN:               'badge-red',
+      SUSPENDED:               'badge-red',
+    };
+
+    function renderClinicalTrialsResults(rows, totalCount) {
+      document.getElementById('statTotal').textContent = totalCount
+        ? totalCount.toLocaleString()
+        : rows.length + (ctNextPageToken ? '+' : '');
+      const recruitingCount = rows.filter(r => r.status === 'RECRUITING' || r.status === 'ENROLLING_BY_INVITATION').length;
+      document.getElementById('statAvgPayment').textContent = recruitingCount + ' / ' + rows.length;
+      const enrollments = rows.map(r => parseInt(r.enrollment)).filter(n => !isNaN(n) && n > 0);
+      document.getElementById('statTotalVol').textContent = enrollments.length
+        ? Math.round(enrollments.reduce((a, b) => a + b, 0) / enrollments.length).toLocaleString()
+        : '—';
+      const sponsorCounts = {};
+      rows.forEach(r => { if (r.sponsor && r.sponsor !== '—') sponsorCounts[r.sponsor] = (sponsorCounts[r.sponsor] || 0) + 1; });
+      const topEntry = Object.entries(sponsorCounts).sort((a, b) => b[1] - a[1])[0];
+      const ts = topEntry ? topEntry[0] : '—';
+      document.getElementById('statTopState').textContent = ts.length > 28 ? ts.slice(0, 27) + '…' : ts;
+      document.getElementById('statsRow').classList.add('visible');
+
+      const offset = ctCurrentPageIdx * 25;
+      document.getElementById('tableHead').innerHTML = `<tr>
+        <th>#</th><th>NCT ID</th><th>Title</th><th>Status</th>
+        <th>Conditions</th><th>Sponsor</th><th>Enrollment</th><th>Start Date</th>
+      </tr>`;
+      document.getElementById('tableBody').innerHTML = rows.map((r, i) => {
+        const href = 'https://clinicaltrials.gov/study/' + r.nctId;
+        const badgeCls = CT_STATUS_BADGE[r.status] || 'badge-blue';
+        const statusLabel = r.status.replace(/_/g, ' ');
+        const titleTxt = r.title.length > 110 ? r.title.slice(0, 110) + '…' : r.title;
+        const condTxt  = r.conditions.length > 45 ? r.conditions.slice(0, 45) + '…' : r.conditions;
+        const sponsTxt = r.sponsor.length > 35 ? r.sponsor.slice(0, 35) + '…' : r.sponsor;
+        return `<tr>
+          <td class="number">${offset + i + 1}</td>
+          <td style="font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:nowrap;">
+            <a href="${href}" target="_blank" rel="noopener" class="provider-link">${r.nctId}</a>
+          </td>
+          <td class="hospital" title="${r.title.replace(/"/g, '&quot;')}">${titleTxt}</td>
+          <td><span class="badge ${badgeCls}">${statusLabel}</span></td>
+          <td title="${r.conditions}">${condTxt}</td>
+          <td title="${r.sponsor}">${sponsTxt}</td>
+          <td class="number">${parseInt(r.enrollment) > 0 ? parseInt(r.enrollment).toLocaleString() : '—'}</td>
+          <td style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11px;">${r.startDate}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('rowCount').textContent = rows.length.toLocaleString();
+      document.getElementById('resultsArea').style.display = 'block';
+
+      document.getElementById('ctFirstBtn').disabled = ctCurrentPageIdx === 0;
+      document.getElementById('ctPrevBtn').disabled  = ctCurrentPageIdx === 0;
+      document.getElementById('ctNextBtn').disabled  = !ctNextPageToken;
+      document.getElementById('ctLastBtn').disabled  = ctCurrentPageIdx >= ctAllTokens.length - 1 && !ctNextPageToken;
+      document.getElementById('ctPageInfo').textContent = ctCurrentPageIdx + 1;
+      document.getElementById('ctPagination').style.display = 'flex';
+    }
+
+    // ── EXPORT ──
+    function exportCSV() {
+      if (!currentData.length) return;
+      let header, rows, filename;
+      if (currentDS === 'clinical_trials') {
+        const keys   = ['nctId','title','status','phase','conditions','sponsor','enrollment','startDate'];
+        const labels = ['NCT ID','Title','Status','Phase','Conditions','Sponsor','Enrollment','Start Date'];
+        header = labels.join(',');
+        rows = currentData.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','));
+        filename = 'clinical_trials_' + new Date().toISOString().slice(0, 10) + '.csv';
+      } else {
+        const firstRow = currentData[0];
+        const cols = DS_COLS[currentDS].filter(c => c.key in firstRow);
+        header = cols.map(c => c.label).join(',');
+        rows = currentData.map(r => cols.map(c => `"${String(r[c.key] ?? '').replace(/"/g, '""')}"`).join(','));
+        filename = 'cms_' + currentDS + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+      }
+      const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: filename });
+      a.click(); URL.revokeObjectURL(a.href);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.ctrlKey) {
+        if (currentDS === 'clinical_trials') ctSearchNew();
+        else runQuery();
+      }
+    });
+  </script>
+</body>
+
+</html>

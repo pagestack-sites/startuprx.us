@@ -1,0 +1,70 @@
+{
+  "title": "Privacy policy",
+  "description": "How StartupRx handles cookies and the data you send through this website.",
+  "sections": [
+    {
+      "id": "pp-head-52",
+      "type": "page-header",
+      "settings": {
+        "title": "Privacy policy"
+      }
+    },
+    {
+      "id": "pp-body-59",
+      "type": "content",
+      "settings": {
+        "width": "narrow"
+      },
+      "blocks": [
+        {
+          "id": "h-53",
+          "type": "heading",
+          "settings": {
+            "text": "Who we are",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "p-54",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Startup Rx provides I.T. and online marketing consulting services. Our website address is <a href=\"https://startuprx.us\">https://startuprx.us</a>.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "h-55",
+          "type": "heading",
+          "settings": {
+            "text": "Cookies",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "p-56",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>The website may collect anonymous data about your interaction, use cookies, and embed additional third-party tracking to understand traffic sources.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "h-57",
+          "type": "heading",
+          "settings": {
+            "text": "Your data",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "p-58",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>If you use the contact form, we could retain that data indefinitely. Data is not sold or distributed in any way.</p>",
+            "size": "normal"
+          }
+        }
+      ]
+    }
+  ]
+}

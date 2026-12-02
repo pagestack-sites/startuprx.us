@@ -1,0 +1,23 @@
+/* Theme: StartupRx. Clean, confident sans; one electric-blue accent on white and cool greys. */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap");
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f2f4f7;
+  --color-ink: #0b1220;
+  --color-muted: #4a5565;
+  --color-line: #e1e6ee;
+  --color-accent: #2453ff;
+  --color-accent-ink: #ffffff;
+  --color-inverse-bg: #0b1220;
+  --color-inverse-ink: #e6ebf3;
+
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --weight-display: 700;
+  --tracking-display: -0.035em;
+  --leading-display: 1.04;
+  --case-display: none;
+
+  --radius: 12px;
+  --radius-button: 999px;
+}

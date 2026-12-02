@@ -1,0 +1,52 @@
+{
+  "title": "Thank you",
+  "description": "Your message has been sent.",
+  "layout": {
+    "announcement": false
+  },
+  "sections": [
+    {
+      "id": "thanks-head",
+      "type": "page-header",
+      "settings": {
+        "title": "Thank you",
+        "eyebrow": "Message sent",
+        "intro": "<p>We have your message and will reply shortly with next steps.</p>",
+        "align": "left",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": ""
+      }
+    },
+    {
+      "id": "thanks-more",
+      "type": "content",
+      "settings": {
+        "width": "narrow",
+        "align": "left",
+        "background": "default",
+        "padding": "normal",
+        "anchor": ""
+      },
+      "blocks": [
+        {
+          "id": "thanks-p",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>While you wait, have a look at our latest <a href=\"/news/\">insights</a> on A.I. automation, CRM and MedTech.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "thanks-b",
+          "type": "button",
+          "settings": {
+            "label": "Back to the home page",
+            "href": "/",
+            "style": "outline"
+          }
+        }
+      ]
+    }
+  ]
+}
