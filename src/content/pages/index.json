@@ -262,30 +262,65 @@
       "id": "services-34",
       "type": "features",
       "settings": {
-        "eyebrow": "Services",
-        "title": "Four practices. One point of contact.",
-        "intro": "<p>Technology solutions that balance innovation and business needs. Complex workflows that start with simple actions. We keep up with A.I. so you don’t have to.</p>",
+        "eyebrow": "",
+        "title": "",
+        "intro": "",
         "columns": "2",
-        "style": "cards",
-        "anchor": "services"
+        "style": "diagonal",
+        "anchor": "services",
+        "background": "muted"
       },
       "blocks": [
         {
           "id": "svc-30",
           "type": "feature",
           "settings": {
-            "title": "Systems automation and A.I.",
+            "title": "Systems Automation and A.i.",
             "href": "",
-            "text": "<p>Workflows that run on their own, from the first web inquiry to the follow-up.</p><ul><li>Web inquiries directed properly and tracked in CRM</li><li>Sales process interactions and reminders</li><li>Chat and call automation</li><li>Automated customer service</li><li>Generate leads for any target market</li><li>Blog posts and social media generation, approval and posting</li><li>Draft website copy and newsletters</li><li>Generate unique images for your content</li></ul>"
-          }
+            "text": "<p>Technology solutions that balance innovation and business needs. Complex workflows that start with simple actions. We keep up with A.I. so you dont have to.</p><ul><li>Web inquiries directed properly and tracked in CRM</li><li>Sales processes interactions and reminders</li><li>Chat and call automation</li><li>Automated customer service</li><li>Generate leads for any target market</li><li>Blog posts and social media generation, approval, and posting</li><li>Draft website copy, newsletters</li><li>Generate unique images for your content</li></ul>",
+            "linkLabel": ""
+          },
+          "blocks": [
+            {
+              "id": "tool-1",
+              "type": "button",
+              "settings": {
+                "label": "Startup Idea analysis and validation",
+                "href": "/startup-idea-analysis-and-validation/",
+                "style": "outline",
+                "caption": "Business validation"
+              }
+            },
+            {
+              "id": "tool-2",
+              "type": "button",
+              "settings": {
+                "label": "Medical Device Market Size Calculator",
+                "href": "/news/medical-device-market-size-tam-calculator/",
+                "style": "outline",
+                "caption": "Market Analysis w/ DRG Codes"
+              }
+            },
+            {
+              "id": "tool-3",
+              "type": "button",
+              "settings": {
+                "label": "Codes, Hospitals, Physicians, Clinical Trials",
+                "href": "/dataexplorer/cms-explorer.html",
+                "style": "outline",
+                "caption": "Data for your CRM"
+              }
+            }
+          ]
         },
         {
           "id": "svc-31",
           "type": "feature",
           "settings": {
-            "title": "Information systems",
+            "title": "Information Systems",
             "href": "",
-            "text": "<p>We have focused on cloud-based systems since 2009. Get your remote team set up in days, not months: systems design, implementation, integration and training.</p><ul><li>Microsoft / Office 365</li><li>Google Workspace</li><li>CRM: Attio, Salesforce, HubSpot</li><li>Websites</li><li>Online marketing</li><li>Systems integration</li><li>Automation</li><li>Remote office and user setup</li><li>Remote collaboration</li><li>Security</li></ul>"
+            "text": "<p>We have focused on cloud based systems since 2009. Get your remote team setup in days, not months. Systems design, implementation, integration, and training</p><ul><li>Microsoft / Office 365</li><li>Google Workspace</li><li>CRM: Attio, Saleforce, HubSpot</li><li>Websites</li><li>Online Marketing</li><li>Systems Integration</li><li>Automation</li><li>Remote Office / users setup</li><li>Remote collaboration</li><li>Security</li></ul>",
+            "linkLabel": ""
           }
         },
         {
@@ -294,16 +329,18 @@
           "settings": {
             "title": "CRM",
             "href": "",
-            "text": "<p>Today’s companies rely on cloud computing for the speed and flexibility it provides. We work with every major CRM, including Salesforce, HubSpot and Attio, and add automation and artificial intelligence.</p><ul><li>Account and contact management</li><li>Leads and opportunities</li><li>Sales methodologies</li><li>Sales and forecasting reports</li><li>Clinical case tracker</li><li>Customer support</li><li>Knowledge base</li><li>Complaint handling</li></ul>"
+            "text": "<p>Today’s companies rely on cloud computing for the speed and flexibility it provides. Working with all CRM’s like Salesforce, Hubspot, Attio, and implementing automation and artificial intelligence</p><ul><li>Account / Contact management</li><li>Leads / Opportunities</li><li>Sales Methodologies</li><li>Sales and forecasting Reports</li><li>Clinical Case Tracker</li><li>Customer Support</li><li>Knowledge Base</li><li>Complaint Handling</li></ul>",
+            "linkLabel": ""
           }
         },
         {
           "id": "svc-33",
           "type": "feature",
           "settings": {
-            "title": "Online marketing",
+            "title": "Online Marketing",
             "href": "",
-            "text": "<p>Marketing budgets are shifting to responsive websites. Mobile is now more common than desktop, and future customers engage through social media, video and interactive experiences.</p><ul><li>Web design</li><li>Social media</li><li>SEO, GEO and A.I. answers</li><li>E-commerce</li><li>Newsletters</li><li>Landing pages</li><li>Advertising</li><li>Marketing automation</li></ul>"
+            "text": "<p>Marketing budgets are shifting to responsive websites - mobile is now more common than PC, engaging with future customers via social media with video and interactive experiences</p><ul><li>Web Design</li><li>Social Media</li><li>SEO, GEP / Ai answers</li><li>e-commerce</li><li>Newsletters</li><li>Landing Pages</li><li>Advertising</li><li>Marketing Automation</li></ul>",
+            "linkLabel": ""
           }
         }
       ]
@@ -316,13 +353,14 @@
         "title": "Know the market before you build for it.",
         "text": "<p>Purpose-built tools for medical device founders, from the first idea to a CRM full of the right hospitals and physicians.</p><ul><li><a href=\"/startup-idea-analysis-and-validation/\"><strong>Business validation:</strong> startup idea analysis and validation</a></li><li><a href=\"/news/medical-device-market-size-tam-calculator/\"><strong>Market analysis with DRG codes:</strong> medical device market size (TAM) calculator</a></li><li><a href=\"/dataexplorer/cms-explorer.html\"><strong>Data for your CRM:</strong> codes, hospitals, physicians, clinical trials</a></li></ul>",
         "image": {
-          "src": "/images/project-3.svg",
-          "alt": "A medical device in a clinical setting, close up"
+          "src": "/images/site/pattern-medtech.svg",
+          "alt": ""
         },
         "side": "left",
         "ratio": "square",
-        "background": "muted",
-        "anchor": "medtech"
+        "background": "default",
+        "anchor": "medtech",
+        "imageStyle": "fade"
       },
       "blocks": [
         {
@@ -346,45 +384,37 @@
       ]
     },
     {
-      "id": "quote-39",
+      "id": "reviews-43",
       "type": "testimonials",
       "settings": {
-        "layout": "single"
+        "title": "What clients say",
+        "intro": "",
+        "layout": "mosaic",
+        "padding": "normal",
+        "anchor": "clients",
+        "background": "muted"
       },
       "blocks": [
         {
           "id": "tm-38",
           "type": "testimonial",
           "settings": {
-            "quote": "<p>Very impressed with Andres’ capability to learn our neurosurgery system so quickly! Not only did he set up our website, marketing material, and business presentations, but he worked with neurosurgeons in support of clinical case studies and clinical data as well. He continues to support us on our third medical startup since 2009.</p>",
+            "quote": "<p>Very impressed with Andres’ capability to learn our neurosurgery system so quickly! Not only did he setup our website, marketing material, and business presentations, but he worked with neurosurgeons in support of clinical case studies and clinical data as well. He continues to support us on our third medical startup since 2009.</p>",
             "name": "Bill Hoffman",
-            "role": "CEO, Visualase and Inari Medical · Chairman of the Board, Okami Medical",
+            "role": "CEO - Visualase, Inari Medical; Chairman of the Board - Okami Medical",
             "image": {
               "src": "/images/people/bill-hoffman.jpg",
               "alt": "Bill Hoffman"
             }
           }
-        }
-      ]
-    },
-    {
-      "id": "reviews-43",
-      "type": "testimonials",
-      "settings": {
-        "title": "What clients say",
-        "intro": "<p><a href=\"https://www.linkedin.com/in/andresschulz/details/recommendations/\">More recommendations on LinkedIn</a></p>",
-        "layout": "grid",
-        "padding": "compact",
-        "anchor": "clients"
-      },
-      "blocks": [
+        },
         {
           "id": "tm-40",
           "type": "testimonial",
           "settings": {
             "quote": "<p>We asked Andres to develop a website, which was great. Additionally he took on IT roles, upgrading web and email servers, purchasing and supporting all software and hardware for local and remote sales and clinical staff, including mobile devices. And he also supported marketing by not only creating this material but also having it accessible in all of these systems.</p>",
             "name": "Ashok Gowda",
-            "role": "CEO, Biotex",
+            "role": "CEO - Biotex",
             "image": {
               "src": "/images/people/ashok-gowda.jpg",
               "alt": "Ashok Gowda"
@@ -397,7 +427,7 @@
           "settings": {
             "quote": "<p>Startup Rx has worked with Echobio for many years in various roles, from design and marketing to IT – networks, servers, systems integration, advanced medical imaging processes and many other projects. The latest is Echobio’s new website, stunning!</p>",
             "name": "Dr. Perry",
-            "role": "President, Echobio",
+            "role": "President - Echobio",
             "image": {
               "src": "/images/people/ken-perry.jpg",
               "alt": "Dr. Perry"
@@ -410,11 +440,20 @@
           "settings": {
             "quote": "<p>I am the CEO and one of the owners of The Los Angeles Film School. I had the opportunity to work with Andres. He was a webmaster who was many times challenged to come up to speed on network, server and overall IT issues, and he did so very well. He was asked to learn about specific filmmaking software and hardware, which he did. He essentially graduated into an overall IT manager, but continues to do webmaster activities as well. When put to a computer task, Andres will be relentless in trying to come up with a solution if in fact it is not readily apparent. On the personal side, Andres is very pleasant to work with. He has a friendly demeanor, which I cannot stress enough how important this is in the IT world.</p>",
             "name": "Diana Derycz-Kessler",
-            "role": "CEO, The Los Angeles Film School",
+            "role": "CEO - The Los Angeles Film School",
             "image": {
               "src": "/images/people/diana-derycz-kessler.jpg",
               "alt": "Diana Derycz-Kessler"
             }
+          }
+        },
+        {
+          "id": "btn-more-testimonials",
+          "type": "button",
+          "settings": {
+            "label": "More Testimonials",
+            "href": "https://www.linkedin.com/in/andresschulz/details/recommendations/",
+            "style": "outline"
           }
         }
       ]

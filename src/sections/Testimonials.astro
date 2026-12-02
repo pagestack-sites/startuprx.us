@@ -3,15 +3,21 @@ import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
 import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
 import SecHead from './SecHead.astro';
+import { components } from './components';
+import { schemas } from './schema';
+import { withDefaults } from '@pirateandfox/pagestack/runtime';
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
 const s = node.settings;
 const single = s.layout === 'single';
+const all = (node.blocks ?? []).map((b, i) => ({ b, i }));
+const quotes = all.filter(({ b }) => b.type === 'testimonial');
+const buttons = all.filter(({ b }) => b.type !== 'testimonial');
 ---
-<Sec node={node} edit={edit} class:list={['testimonials', single && 'testimonials--single']} width={single ? 'narrow' : 'normal'}>
+<Sec node={node} edit={edit} class:list={['testimonials', `testimonials--${s.layout || 'grid'}`]} width={single ? 'narrow' : 'normal'}>
   <SecHead s={s} edit={edit} center={single} />
   <div class="testimonials__grid">
-    {(node.blocks ?? []).map((it, i) => { const ie = child(edit, i); const t = it.settings; const img = t.image ?? {}; return (
+    {quotes.map(({ b: it, i }) => { const ie = child(edit, i); const t = it.settings; const img = t.image ?? {}; return (
       <figure class="testimonial" {...nodeAttrs(ie, it)}>
         <blockquote class="testimonial__quote rich" {...fieldAttrs(ie, 'quote', 'richtext')} set:html={t.quote ?? ''} />
         <figcaption class="testimonial__who">
@@ -21,4 +27,5 @@ const single = s.layout === 'single';
       </figure>
     ); })}
   </div>
+  {buttons.length ? <div class="actions testimonials__actions">{buttons.map(({ b, i }) => { const Cmp = components[b.type]; return Cmp && <Cmp node={withDefaults(b, schemas[b.type])} edit={child(edit, i)} />; })}</div> : null}
 </Sec>

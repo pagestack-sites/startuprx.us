@@ -91,6 +91,7 @@ export const schemas: SchemaRegistry = {
       eyebrow: text('Eyebrow', ''),
       text: rich('Text', '<p>Two or three sentences. Keep it short; people read the title and skim the rest.</p>'),
       image: image(),
+      imageStyle: select('Image style', 'frame', [['frame', 'Framed'], ['fade', 'Fades into the page (patterns, illustrations)']]),
       side: select('Image side', 'left', [['left', 'Left'], ['right', 'Right']]),
       ratio: select('Image shape', 'tall', [['tall', 'Tall'], ['square', 'Square'], ['wide', 'Wide']]),
       ...section(),
@@ -107,7 +108,7 @@ export const schemas: SchemaRegistry = {
     fields: {
       ...head('What we do', ''),
       columns: select('Columns', '3', [['2', 'Two'], ['3', 'Three'], ['4', 'Four']]),
-      style: select('Style', 'plain', [['plain', 'Plain'], ['cards', 'Cards'], ['numbered', 'Numbered']]),
+      style: select('Style', 'plain', [['plain', 'Plain'], ['cards', 'Cards'], ['numbered', 'Numbered'], ['diagonal', 'Four quarters with a slanted divider (best with four items)']]),
       align: align('left'),
       ...section(),
     },
@@ -135,8 +136,8 @@ export const schemas: SchemaRegistry = {
     description: 'What clients say: one big quote, or several in a grid.',
     category: 'Proof',
     keywords: ['quotes', 'reviews', 'clients', 'social proof'],
-    blocks: ['testimonial'],
-    fields: { ...head('', ''), layout: select('Layout', 'grid', [['grid', 'Grid'], ['single', 'One large quote']]), ...section() },
+    blocks: ['testimonial', 'button'],
+    fields: { ...head('', ''), layout: select('Layout', 'grid', [['grid', 'Grid'], ['mosaic', 'Mosaic: first quote wide, then two stacked beside a tall one'], ['single', 'One large quote']]), ...section() },
   },
   logos: {
     label: 'Logo strip',
@@ -489,6 +490,7 @@ export const schemas: SchemaRegistry = {
       label: text('Label', 'Get in touch'),
       href: link('Link', '/#contact'),
       style: select('Style', 'solid', [['solid', 'Solid'], ['outline', 'Outline'], ['text', 'Text link']], { group: 'content' }),
+      caption: text('Label above', '', { inline: false, help: 'Optional small label over the button, e.g. "Business validation".' }),
     },
   },
   quote: {
@@ -509,7 +511,7 @@ export const schemas: SchemaRegistry = {
   },
 
   /* ---------- Items drawn by their parent ---------- */
-  feature: item('Feature', { title: heading('Title', 'A clear point'), text: rich('Text', '<p>One or two sentences about it.</p>'), href: link('Link (optional)'), linkLabel: text('Link text', '', { help: 'What the link says, e.g. "See the menu". Blank says "More on" and the title.', showIf: { field: 'href' } }) }),
+  feature: item('Feature', { title: heading('Title', 'A clear point'), text: rich('Text', '<p>One or two sentences about it.</p>'), href: link('Link (optional)'), linkLabel: text('Link text', '', { help: 'What the link says, e.g. "See the menu". Blank says "More on" and the title.', showIf: { field: 'href' } }) }, { blocks: ['button'] }),
   stat: item('Number', { value: text('Number', '120'), label: text('Label', 'Projects finished') }),
   'faq-item': item('Question', { question: text('Question', 'A question people ask?'), answer: rich('Answer', '<p>A short, direct answer.</p>') }),
   testimonial: item('Testimonial', { quote: rich('Quote', '<p>What the client said, in their words.</p>'), name: text('Name', 'Name'), role: text('Role or company', ''), image: image('Photo') }),

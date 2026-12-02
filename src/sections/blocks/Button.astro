@@ -6,4 +6,11 @@ const { node, edit } = Astro.props;
 const s = node.settings;
 const style = s.style === 'outline' ? 'btn--outline' : s.style === 'text' ? 'btn--text' : '';
 ---
-<a class:list={['btn', style]} href={s.href || '#'} {...nodeAttrs(edit, node)}><span {...fieldAttrs(edit, 'label', 'text')} set:html={s.label ?? ''} /></a>
+{s.caption ? (
+  <div class="btn-labelled" {...nodeAttrs(edit, node)}>
+    <span class="btn-labelled__caption" {...fieldAttrs(edit, 'caption', 'text')} set:html={s.caption} />
+    <a class:list={['btn', style]} href={s.href || '#'}><span {...fieldAttrs(edit, 'label', 'text')} set:html={s.label ?? ''} /></a>
+  </div>
+) : (
+  <a class:list={['btn', style]} href={s.href || '#'} {...nodeAttrs(edit, node)}><span {...fieldAttrs(edit, 'label', 'text')} set:html={s.label ?? ''} /></a>
+)}
