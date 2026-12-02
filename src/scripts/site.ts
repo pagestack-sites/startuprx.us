@@ -176,3 +176,8 @@ document.addEventListener('submit', async (e) => {
     form.removeAttribute('aria-busy');
   }
 });
+
+/* ---------- Header: mark the page as scrolled, so a header floating over a video hero turns solid ---------- */
+const markScrolled = () => document.documentElement.toggleAttribute('data-scrolled', window.scrollY > 40);
+window.addEventListener('scroll', markScrolled, { passive: true });
+markScrolled();

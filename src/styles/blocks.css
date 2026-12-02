@@ -448,3 +448,44 @@ a.card:hover .frame img { transform: scale(1.03); }
 .newsletter .form__notice { font-size: var(--step--1); }
 .erow--card .erow__when { flex-direction: column; }
 .erow--card .erow__when span::before { display: none; }
+
+/* ---------- Hero, full-screen video: the video fills the screen less the logo strip; title at the bottom ---------- */
+.hero--video { padding: 0; background: #000; color: #fff; display: grid; grid-template-rows: 1fr auto; min-height: max(100svh, 34rem); }
+.hero__screen { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; padding-block: 7rem clamp(2.5rem, 6vw, 4.5rem); }
+.hero--video .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+.hero__video { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+/* Cover the box with a 16:9 player, cropping whichever side is too long. */
+.hero__video iframe { position: absolute; top: 50%; left: 50%; width: max(100%, 177.78cqh); height: max(100%, 56.25cqw); transform: translate(-50%, -50%); border: 0; }
+.hero__screen { container-type: size; }
+.hero__screen::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.4) 55%, rgb(0 0 0 / 0.3) 85%, rgb(0 0 0 / 0.55)); }
+.hero--video .hero__body { max-width: 900px; }
+.hero--video .hero__title { color: #fff; }
+.hero--video .lede, .hero--video .eyebrow { color: rgb(255 255 255 / 0.86); }
+.hero--video :is(h1) em { color: inherit; }
+.hero--video .btn:not(.btn--outline, .btn--text) { --b-bg: #fff; --b-ink: #111; --b-border: #fff; }
+.hero--video .btn--outline { --b-ink: #fff; --b-border: rgb(255 255 255 / 0.7); }
+
+/* Logo strip: a band along the bottom of the first screen, scrolling right to left. */
+.marquee { background: var(--color-bg); color: var(--color-ink); padding-block: 1rem 0.75rem; display: grid; gap: 0.25rem; }
+.hero--video .marquee__title { margin: 0; color: var(--color-muted); font-size: 0.8rem; justify-self: center; text-align: center; }
+.marquee__viewport { overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.marquee__track { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); width: max-content; animation: marquee 60s linear infinite; }
+.marquee__track li { flex: none; }
+.marquee__track img { height: clamp(3.5rem, 6vw, 5rem); width: auto; mix-blend-mode: multiply; filter: grayscale(1); opacity: 0.8; transition: filter 0.2s, opacity 0.2s; }
+.marquee__track li:hover img { filter: none; opacity: 1; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+/* The list is drawn twice, so moving it half its width loops without a jump. */
+@keyframes marquee { to { transform: translateX(calc(-50% - clamp(1.5rem, 4vw, 3.5rem) / 2)); } }
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .marquee__track [aria-hidden="true"] { display: none; } }
+/* In the editor the list is drawn once and stays still, so every logo can be clicked. */
+.marquee__track:not(:has([aria-hidden])) { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+
+/* Header floats over a video hero, then turns solid once the page scrolls. */
+body:has(.hero--video) .header { position: fixed; inset-inline: 0; background: transparent; border-bottom-color: transparent; backdrop-filter: none; transition: background 0.25s, border-color 0.25s; }
+body:has(.hero--video) .header :is(.brand, .nav a, .menu summary) { color: #fff; }
+body:has(.hero--video) .header .menu summary span { background: #fff; }
+html[data-scrolled] body:has(.hero--video) .header { background: color-mix(in srgb, var(--color-bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom-color: var(--color-line); }
+html[data-scrolled] body:has(.hero--video) .header :is(.brand, .nav a, .menu summary) { color: var(--color-ink); }
+html[data-scrolled] body:has(.hero--video) .header .menu summary span { background: var(--color-ink); }
+.hero__file { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+@media (prefers-reduced-motion: reduce) { .hero__file { display: none; } }

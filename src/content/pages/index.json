@@ -10,10 +10,12 @@
         "title": "Build the company. We’ll run the systems.",
         "text": "<p>One contact for your online presence, information systems, CRM, data analysis and A.I. automation. Trusted by medical device founders since 2009.</p>",
         "image": {
-          "src": "/images/tall-1.svg",
-          "alt": "A founder and team working at a whiteboard"
+          "src": "/images/site/hero-poster.jpg",
+          "alt": ""
         },
-        "layout": "split"
+        "layout": "video",
+        "video": "/video/hero.mp4",
+        "logosTitle": "Trusted by leadership at"
       },
       "blocks": [
         {
@@ -33,17 +35,7 @@
             "href": "/#services",
             "style": "outline"
           }
-        }
-      ]
-    },
-    {
-      "id": "clients-29",
-      "type": "logos",
-      "settings": {
-        "title": "Trusted by leadership at",
-        "anchor": "clients"
-      },
-      "blocks": [
+        },
         {
           "id": "logo-9",
           "type": "logo",
@@ -382,7 +374,8 @@
         "title": "What clients say",
         "intro": "<p><a href=\"https://www.linkedin.com/in/andresschulz/details/recommendations/\">More recommendations on LinkedIn</a></p>",
         "layout": "grid",
-        "padding": "compact"
+        "padding": "compact",
+        "anchor": "clients"
       },
       "blocks": [
         {

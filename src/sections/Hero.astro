@@ -1,29 +1,81 @@
 ---
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
-import { fieldAttrs } from '@pirateandfox/pagestack/runtime';
+import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
-import Render from './Render.astro';
+import { components } from './components';
+import { schemas } from './schema';
+import { withDefaults } from '@pirateandfox/pagestack/runtime';
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
 const s = node.settings;
 const layout = s.layout || 'split';
 const img = s.image ?? {};
+const full = layout === 'image' || layout === 'video';
 const center = s.align === 'center' || layout === 'image';
+const blocks = node.blocks ?? [];
+// Buttons render in the body; logos (video layout) scroll along the bottom of the screen.
+const buttons = blocks.map((b, i) => ({ b, i })).filter(({ b }) => b.type !== 'logo');
+const logos = blocks.map((b, i) => ({ b, i })).filter(({ b }) => b.type === 'logo');
+// A video file (best: muted, looping, plays everywhere) or a Vimeo link (needs a paid Vimeo plan for background mode).
+const video = layout === 'video' ? String(s.video ?? '').trim() : '';
+const vimeoId = /vimeo\.com/.test(video) || /^\d+$/.test(video) ? video.match(/(\d{6,})/)?.[1] : undefined;
+const file = video && !vimeoId ? video : '';
+const vimeoSrc = vimeoId && `https://player.vimeo.com/video/${vimeoId}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1`;
+// The strip is drawn twice for a seamless loop; the copy is hidden from screen readers and absent in the editor.
+const passes = edit ? [false] : [false, true];
 ---
-<Sec node={node} edit={edit} class={`hero hero--${layout}`} width={layout === 'image' ? 'full' : 'normal'}>
-  {layout === 'image' && img.src && <img class="hero__bg" src={img.src} alt={img.alt ?? ''} {...fieldAttrs(edit, 'image', 'image')} />}
-  <div class:list={['hero__inner', layout === 'image' && 'wrap', center && 'center']}>
-    <div class="hero__body stack">
-      {s.eyebrow && <p class="eyebrow" {...fieldAttrs(edit, 'eyebrow', 'text')} set:html={s.eyebrow} />}
-      <h1 class="hero__title" {...fieldAttrs(edit, 'title', 'text')} set:html={s.title ?? ''} />
-      {s.text && <div class="lede rich" {...fieldAttrs(edit, 'text', 'richtext')} set:html={s.text} />}
-      {node.blocks?.length ? <div class="actions"><Render nodes={node.blocks} edit={edit} /></div> : null}
+<Sec node={node} edit={edit} class={`hero hero--${layout}`} width={full ? 'full' : 'normal'}>
+  {layout === 'video' ? (
+    <div class="hero__screen">
+      {img.src && <img class="hero__bg" src={img.src} alt="" {...fieldAttrs(edit, 'image', 'image')} />}
+      {file && <video class="hero__file" src={file} poster={img.src || undefined} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>}
+      {vimeoSrc && <div class="hero__video" aria-hidden="true"><iframe src={vimeoSrc} title="Background video" allow="autoplay; fullscreen; picture-in-picture" loading="eager" tabindex="-1"></iframe></div>}
+      <div class="hero__inner wrap">
+        <div class="hero__body stack">
+          {s.eyebrow && <p class="eyebrow" {...fieldAttrs(edit, 'eyebrow', 'text')} set:html={s.eyebrow} />}
+          <h1 class="hero__title" {...fieldAttrs(edit, 'title', 'text')} set:html={s.title ?? ''} />
+          {s.text && <div class="lede rich" {...fieldAttrs(edit, 'text', 'richtext')} set:html={s.text} />}
+          {buttons.length ? <div class="actions">{buttons.map(({ b, i }) => { const Cmp = components[b.type]; return Cmp && <Cmp node={withDefaults(b, schemas[b.type])} edit={child(edit, i)} />; })}</div> : null}
+        </div>
+      </div>
     </div>
-    {layout === 'split' && img.src && (
-      <figure class="hero__media frame ratio-tall"><img src={img.src} alt={img.alt ?? ''} {...fieldAttrs(edit, 'image', 'image')} /></figure>
-    )}
-    {layout === 'stacked' && img.src && (
-      <figure class="hero__media hero__shot frame"><img src={img.src} alt={img.alt ?? ''} {...fieldAttrs(edit, 'image', 'image')} /></figure>
-    )}
-  </div>
+  ) : (
+    <>
+      {layout === 'image' && img.src && <img class="hero__bg" src={img.src} alt={img.alt ?? ''} {...fieldAttrs(edit, 'image', 'image')} />}
+      <div class:list={['hero__inner', layout === 'image' && 'wrap', center && 'center']}>
+        <div class="hero__body stack">
+          {s.eyebrow && <p class="eyebrow" {...fieldAttrs(edit, 'eyebrow', 'text')} set:html={s.eyebrow} />}
+          <h1 class="hero__title" {...fieldAttrs(edit, 'title', 'text')} set:html={s.title ?? ''} />
+          {s.text && <div class="lede rich" {...fieldAttrs(edit, 'text', 'richtext')} set:html={s.text} />}
+          {buttons.length ? <div class="actions">{buttons.map(({ b, i }) => { const Cmp = components[b.type]; return Cmp && <Cmp node={withDefaults(b, schemas[b.type])} edit={child(edit, i)} />; })}</div> : null}
+        </div>
+        {layout === 'split' && img.src && (
+          <figure class="hero__media frame ratio-tall"><img src={img.src} alt={img.alt ?? ''} {...fieldAttrs(edit, 'image', 'image')} /></figure>
+        )}
+        {layout === 'stacked' && img.src && (
+          <figure class="hero__media hero__shot frame"><img src={img.src} alt={img.alt ?? ''} {...fieldAttrs(edit, 'image', 'image')} /></figure>
+        )}
+      </div>
+    </>
+  )}
+  {layout === 'video' && logos.length > 0 && (
+    <div class="hero__logos marquee">
+      {s.logosTitle && <p class="eyebrow marquee__title wrap" {...fieldAttrs(edit, 'logosTitle', 'text')} set:html={s.logosTitle} />}
+      <div class="marquee__viewport">
+        <ul class="marquee__track">
+          {passes.map((copy) => logos.map(({ b, i }) => {
+            const ie = copy ? undefined : child(edit, i);
+            const im = b.settings.image ?? {};
+            return (
+              <li {...(copy ? { 'aria-hidden': 'true' } : nodeAttrs(ie, b))}>
+                {b.settings.href && !edit
+                  ? <a href={b.settings.href} tabindex={copy ? -1 : undefined}><img src={im.src} alt={copy ? '' : (im.alt ?? '')} /></a>
+                  : <img src={im.src} alt={copy ? '' : (im.alt ?? '')} {...fieldAttrs(ie, 'image', 'image')} />}
+              </li>
+            );
+          }))}
+        </ul>
+      </div>
+    </div>
+  )}
 </Sec>
