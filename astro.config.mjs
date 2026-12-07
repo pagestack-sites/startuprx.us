@@ -48,7 +48,7 @@ export default defineConfig({
             // `main`, which the site is built from.
             auth: deployed ? "passkey" : "none",
             storage: deployed ? "github" : "local",
-            github: { repo: "pagestack-sites/startuprx.us", branch: "develop", live: "main" },
+            github: { repo: "pagestack-sites/startuprx.us", branch: "develop", live: "main", stagingUrl: "https://develop-startuprx.startuprx-us.workers.dev/" },
             // Articles and events open on their real page in the editor.
             previews: { articles: "./src/editor/previews/Article.astro", events: "./src/editor/previews/Event.astro" },
             // List pages that Browse shows with saved changes before they're published.
