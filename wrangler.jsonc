@@ -2,6 +2,8 @@
 // files, free and unlimited; only the editor (/edit) and the forms (/api/pagestack/form) run code.
 {
   "name": "startuprx",
+  // Andy's Cloudflare account (Startuprx.ai@gmail.com's Account), since 2026-12-07.
+  "account_id": "622711787355f08d3989f03d289803db",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "main": "@astrojs/cloudflare/entrypoints/server",
